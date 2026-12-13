@@ -1,0 +1,1201 @@
+﻿{
+    "run_id":  "run-20261213T182902Z-589825",
+    "rerun_of":  "run-20261213T171838Z-589825",
+    "created_at":  "2026-12-13T18:29:02Z",
+    "updated_at":  "2026-12-13T18:45:00Z",
+    "status":  "paused_pending_approval",
+    "stage":  "hitl_approval_pending",
+    "source":  {
+                   "system":  "confluence",
+                   "site":  "https://dmitrylitvinovich.atlassian.net",
+                   "page_id":  "589825",
+                   "space_id":  "229378",
+                   "title":  "Требования к личному кабинету пользователя интернет-магазина: функционал, фильтрация заказов, редактирование профиля.",
+                   "version":  2,
+                   "page_status":  "current",
+                   "document_status_in_body":  "Draft",
+                   "snapshot_token":  "v:2",
+                   "fetched_at":  "2026-12-13T18:29:02Z",
+                   "reverified_at":  "2026-12-13T18:30:40Z",
+                   "fetch_method":  "mcp:jira.getConfluenceContent",
+                   "raw_length_chars":  10834,
+                   "changed_vs_previous_run":  "v1 → v2: добавлен раздел 6 (6.1–6.5), новые REQ-012…REQ-016 и уточнения REQ-001.1…REQ-011.1"
+               },
+    "inputs":  {
+                   "confluence_page":  "589825",
+                   "jira_project_key":  "KAN",
+                   "jira_project_name":  "TestAI",
+                   "jira_project_resolution":  "listJiraProjects вернул единственный доступный проект KAN (TestAI)",
+                   "qase_project_code":  "TESTAI",
+                   "qase_project_status":  "unverified — QASE_API_TOKEN отсутствует в окружении, чтение Qase недоступно (перепроверено 2026-12-13T18:30:40Z)"
+               },
+    "approvals":  [
+
+                  ],
+    "artefacts":  {
+                      "source_page_md":  "artefacts/run-20261213T182902Z-589825/source_page.md",
+                      "requirements_md":  "artefacts/run-20261213T182902Z-589825/requirements.md",
+                      "requirements_review_md":  "artefacts/run-20261213T182902Z-589825/requirements_review.md",
+                      "requirements_review_json":  "artefacts/run-20261213T182902Z-589825/requirements_review.json",
+                      "jira_tasks_json":  "artefacts/run-20261213T182902Z-589825/jira_tasks.json",
+                      "test_model_json":  "artefacts/run-20261213T182902Z-589825/test_model.json",
+                      "payload_hashes_json":  "artefacts/run-20261213T182902Z-589825/payload_hashes.json",
+                      "dry_run_preview_md":  "artefacts/run-20261213T182902Z-589825/dry_run_preview.md",
+                      "open_questions_md":  "artefacts/run-20261213T182902Z-589825/open_questions_for_po.md",
+                      "summary_md":  "artefacts/run-20261213T182902Z-589825/summary.md"
+                  },
+    "stages":  [
+                   {
+                       "id":  "source_read",
+                       "status":  "succeeded",
+                       "started_at":  "2026-12-13T18:29:02Z",
+                       "finished_at":  "2026-12-13T18:29:02Z",
+                       "detail":  "Страница 589825 прочитана через MCP getConfluenceContent (detail=full, content_format=markdown). version=2, snapshotToken v:2, 10834 символа."
+                   },
+                   {
+                       "id":  "requirements_normalization",
+                       "status":  "succeeded",
+                       "started_at":  "2026-12-13T18:29:02Z",
+                       "finished_at":  "2026-12-13T18:29:02Z",
+                       "detail":  "Создан requirements.md: 16 REQ (REQ-001…REQ-016) с source_ref confluence:589825@v2#\u003cREQ\u003e, уточнения 6.1/6.3 привязаны как clarified_by. Секрет REQ-005 заменён на [REDACTED-SECRET].",
+                       "outputs":  [
+                                       "artefacts/run-20261213T182902Z-589825/requirements.md",
+                                       "artefacts/run-20261213T182902Z-589825/source_page.md"
+                                   ]
+                   },
+                   {
+                       "id":  "requirements_review",
+                       "status":  "succeeded",
+                       "started_at":  "2026-12-13T18:29:02Z",
+                       "finished_at":  "2026-12-13T18:29:02Z",
+                       "detail":  "Отчёт ревью (executor + независимый critic, один проход): 16 REQ, ready 10 / blocked 6 (ambiguous 3, conflict 2, incomplete 1). 8 issues (ISS-001…ISS-008), 8 рисков, 4 допущения, трассировка REQ→source_ref. Verdict Gate 1: not_passed.",
+                       "outputs":  [
+                                       "artefacts/run-20261213T182902Z-589825/requirements_review.md",
+                                       "artefacts/run-20261213T182902Z-589825/requirements_review.json"
+                                   ]
+                   },
+                   {
+                       "id":  "gate1_check",
+                       "status":  "succeeded",
+                       "started_at":  "2026-12-13T18:31:06Z",
+                       "finished_at":  "2026-12-13T18:31:06Z",
+                       "detail":  "Проверка Gate 1 выполнена оркестратором: у каждого из 16 REQ есть ровно один статус; 8 issues имеют type/severity/question; сходимость 10+3+2+1=16 подтверждена в requirements_review.json. Gate 1 = not_passed (blocker-конфликт REQ-008↔REQ-010), требуется HITL-решение о продолжении только по ready-подмножеству."
+                   },
+                   {
+                       "id":  "task_design",
+                       "status":  "succeeded",
+                       "owner":  "subagent:task-design",
+                       "started_at":  "2026-12-13T18:36:00Z",
+                       "finished_at":  "2026-12-13T18:39:00Z",
+                       "scope":  [
+                                     "REQ-002",
+                                     "REQ-004",
+                                     "REQ-005",
+                                     "REQ-007",
+                                     "REQ-009",
+                                     "REQ-011",
+                                     "REQ-013",
+                                     "REQ-014",
+                                     "REQ-015",
+                                     "REQ-016"
+                                 ],
+                       "output":  "artefacts/run-20261213T182902Z-589825/jira_tasks.json",
+                       "verification":  "Оркестратор проверил файл: JSON валиден (74350 байт), 13 задач, coverage ready_total 10 / uncovered 0, excluded_requirements 6 с ISS-ссылками, у всех задач есть acceptance_criteria с source_ref, обязательные поля project_key/issue_type/summary заполнены."
+                   },
+                   {
+                       "id":  "test_design",
+                       "status":  "succeeded",
+                       "owner":  "subagent:test-design",
+                       "started_at":  "2026-12-13T18:36:00Z",
+                       "finished_at":  "2026-12-13T18:44:00Z",
+                       "scope":  [
+                                     "REQ-002",
+                                     "REQ-004",
+                                     "REQ-005",
+                                     "REQ-007",
+                                     "REQ-009",
+                                     "REQ-011",
+                                     "REQ-013",
+                                     "REQ-014",
+                                     "REQ-015",
+                                     "REQ-016"
+                                 ],
+                       "output":  "artefacts/run-20261213T182902Z-589825/test_model.json",
+                       "verification":  "Оркестратор проверил файл: JSON валиден (106684 байт), 6 сьютов / 56 кейсов, coverage 10/10 (REQ-002:7, 004:6, 005:12, 007:6, 009:8, 011:4, 013:3, 014:2, 015:5, 016:3), not_covered 6, у всех кейсов есть technique и source_ref, шагов без expected — 0; Self-Refine 2 итерации, дублей 0."
+                   },
+                   {
+                       "id":  "gate2_jira_design",
+                       "status":  "passed_conditional",
+                       "checked_at":  "2026-12-13T18:39:00Z",
+                       "detail":  "Каждая задача основана только на ready REQ; обязательные поля заполнены; трассировка REQ→TASK→source_ref есть; ready покрыты 10/10; 6 blocked REQ исключены с причиной. Условие: частичный scope Gate 1 не подтверждён пользователем."
+                   },
+                   {
+                       "id":  "gate3_test_design",
+                       "status":  "passed_conditional",
+                       "checked_at":  "2026-12-13T18:44:00Z",
+                       "detail":  "Каждый ready functional REQ покрыт кейсом; expected results обоснованы source_ref; типы и техники указаны; blocked REQ в not_covered с причинами; дублей внутри набора нет. Условие: частичный scope Gate 1 не подтверждён."
+                   },
+                   {
+                       "id":  "dry_run_preview",
+                       "status":  "succeeded",
+                       "finished_at":  "2026-12-13T18:45:00Z",
+                       "outputs":  [
+                                       "artefacts/run-20261213T182902Z-589825/dry_run_preview.md",
+                                       "artefacts/run-20261213T182902Z-589825/payload_hashes.json"
+                                   ],
+                       "detail":  "13 Jira-операций: 6 duplicate (5 outdated vs v1, 1 partial), 7 new. 62 Qase-операции: reconciliation невозможен (нет QASE_API_TOKEN). 75 payload_hash рассчитаны (SHA-256, UTF-8 JSON compact). Approval не выдавался."
+                   },
+                   {
+                       "id":  "hitl_approval",
+                       "status":  "pending",
+                       "started_at":  "2026-12-13T18:45:00Z",
+                       "detail":  "Ожидается явное подтверждение: (1) частичный scope Gate 1; (2) создание 7 задач TASK-007…TASK-013 в KAN с указанными payload_hash; (3) решение по KAN-2…KAN-6; (4) Qase — токен или отсрочка; (5) безопасный канал тестовых данных."
+                   },
+                   {
+                       "id":  "external_writes",
+                       "status":  "not_started",
+                       "detail":  "Write-операций не было. Jira: 0 из 13; Qase: 0 из 62 (нет approval и нет токена)."
+                   }
+               ],
+    "gates":  {
+                  "gate1_requirements_review":  {
+                                                    "verdict":  "not_passed",
+                                                    "checked_at":  "2026-12-13T18:31:06Z",
+                                                    "ready_req_ids":  [
+                                                                          "REQ-002",
+                                                                          "REQ-004",
+                                                                          "REQ-005",
+                                                                          "REQ-007",
+                                                                          "REQ-009",
+                                                                          "REQ-011",
+                                                                          "REQ-013",
+                                                                          "REQ-014",
+                                                                          "REQ-015",
+                                                                          "REQ-016"
+                                                                      ],
+                                                    "blocked_req_ids":  [
+                                                                            "REQ-001",
+                                                                            "REQ-003",
+                                                                            "REQ-006",
+                                                                            "REQ-008",
+                                                                            "REQ-010",
+                                                                            "REQ-012"
+                                                                        ],
+                                                    "blockers":  [
+                                                                     "ISS-005",
+                                                                     "ISS-006"
+                                                                 ],
+                                                    "note":  "Продолжение возможно только по ready-подмножеству и только после явного подтверждения пользователя (AGENTS.md §6, §12)."
+                                                },
+                  "gate2_jira_design":  {
+                                            "verdict":  "passed_conditional",
+                                            "checked_at":  "2026-12-13T18:39:00Z",
+                                            "artifact":  "artefacts/run-20261213T182902Z-589825/jira_tasks.json",
+                                            "tasks":  13,
+                                            "coverage":  "10/10 ready REQ",
+                                            "excluded":  6,
+                                            "condition":  "частичный scope Gate 1 не подтверждён"
+                                        },
+                  "gate3_test_design":  {
+                                            "verdict":  "passed_conditional",
+                                            "checked_at":  "2026-12-13T18:44:00Z",
+                                            "artifact":  "artefacts/run-20261213T182902Z-589825/test_model.json",
+                                            "suites":  6,
+                                            "cases":  56,
+                                            "coverage":  "10/10 ready REQ",
+                                            "not_covered":  6,
+                                            "condition":  "частичный scope Gate 1 не подтверждён"
+                                        },
+                  "dry_run":  {
+                                  "verdict":  "preview_ready_approval_pending",
+                                  "artifact":  "artefacts/run-20261213T182902Z-589825/dry_run_preview.md",
+                                  "jira_planned":  13,
+                                  "jira_new":  7,
+                                  "jira_duplicates":  6,
+                                  "qase_planned":  62,
+                                  "qase_reconcilable":  false,
+                                  "payload_hashes":  75
+                              },
+                  "gate4_external_write":  {
+                                               "verdict":  "not_started",
+                                               "reason":  "нет HITL approval; Qase API недоступен"
+                                           },
+                  "gate5_final":  {
+                                              "verdict":  "pending",
+                                              "reason":  "run приостановлен до approval; обязательные артефакты созданы, внешние операции не выполнялись"
+                                          }
+              },
+    "operations":  [
+                       {
+                           "operation_id":  "jira-create-TASK-001",
+                           "target_system":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-001",
+                           "payload_hash":  "fa5251c5f36118c6ea101e4eff412212561a0c6ad28cd01411cacaccf9128870",
+                           "status":  "duplicate",
+                           "external_id":  "KAN-2",
+                           "note":  "Existing issue from v1 run; does not contain v2 clarifications. Update is forbidden in current scope.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "jira-create-TASK-002",
+                           "target_system":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-002",
+                           "payload_hash":  "4e3c6960338b5bdf9bdf37a082233906fca6ebcb12bedc84b061f2d77a37a63e",
+                           "status":  "duplicate",
+                           "external_id":  "KAN-3",
+                           "note":  "Existing issue from v1 run; does not contain v2 clarifications. Update is forbidden in current scope.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "jira-create-TASK-003",
+                           "target_system":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-003",
+                           "payload_hash":  "9fae50c3a6e3890ee252f7307e8190d3f1640bae67b6a35f13536cf596da0e86",
+                           "status":  "duplicate",
+                           "external_id":  "KAN-4",
+                           "note":  "Existing issue from v1 run; does not contain v2 clarifications. Update is forbidden in current scope.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "jira-create-TASK-004",
+                           "target_system":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-004",
+                           "payload_hash":  "bbf31e35afcc4a3c811bc7fc6a486fb6b7c1252736f852582ab86ca237de5504",
+                           "status":  "duplicate",
+                           "external_id":  "KAN-5",
+                           "note":  "Existing issue from v1 run; does not contain v2 clarifications. Update is forbidden in current scope.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "jira-create-TASK-005",
+                           "target_system":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-005",
+                           "payload_hash":  "0310713660e5f913bede3742b9cb13965cf2d02ca3146365e007953b19089d4e",
+                           "status":  "duplicate",
+                           "external_id":  "KAN-5",
+                           "note":  "Existing issue from v1 run; does not contain v2 clarifications. Update is forbidden in current scope.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "jira-create-TASK-006",
+                           "target_system":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-006",
+                           "payload_hash":  "7d5eab2798822ef42381cc1a12aa6e8867d84472b1b859e1b2c9a9ad4b85c772",
+                           "status":  "duplicate",
+                           "external_id":  "KAN-6",
+                           "note":  "Existing issue from v1 run; does not contain v2 clarifications. Update is forbidden in current scope.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "jira-create-TASK-007",
+                           "target_system":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-007",
+                           "payload_hash":  "2470e90d7a8f4b0b1137fe881b1cb912e6a8fe632c1244205c6a52b78599063f",
+                           "status":  "approval_pending",
+                           "external_id":  null,
+                           "note":  "New task, awaiting HITL approval.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "jira-create-TASK-008",
+                           "target_system":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-008",
+                           "payload_hash":  "de89bc208446d953f9377ab2650f102d6a2ff8ee7e160f75cbcc83f13362ce2b",
+                           "status":  "approval_pending",
+                           "external_id":  null,
+                           "note":  "New task, awaiting HITL approval.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "jira-create-TASK-009",
+                           "target_system":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-009",
+                           "payload_hash":  "63abd5184c498ecc3e6ce50c5d4e7e7a0f5255a8d4e793343efbf666319dd153",
+                           "status":  "approval_pending",
+                           "external_id":  null,
+                           "note":  "New task, awaiting HITL approval.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "jira-create-TASK-010",
+                           "target_system":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-010",
+                           "payload_hash":  "2d82174b16f847e9f5f6b5919780d43738168b79950ff966ff6bd75e19a23637",
+                           "status":  "approval_pending",
+                           "external_id":  null,
+                           "note":  "New task, awaiting HITL approval.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "jira-create-TASK-011",
+                           "target_system":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-011",
+                           "payload_hash":  "890e0c6e2aae503a20e3d81764e0e31851cf2039d51ef7382f5dfb47621836b1",
+                           "status":  "approval_pending",
+                           "external_id":  null,
+                           "note":  "New task, awaiting HITL approval.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "jira-create-TASK-012",
+                           "target_system":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-012",
+                           "payload_hash":  "86dceb90ee5615bf44c903fb77618b3c2b8e306cd33a3d8b25ac3e5778957506",
+                           "status":  "approval_pending",
+                           "external_id":  null,
+                           "note":  "New task, awaiting HITL approval.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "jira-create-TASK-013",
+                           "target_system":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-013",
+                           "payload_hash":  "c120d6defd478d810c081415397f4477cc10c28f80a1c58bf6d6562eaf0b6ec8",
+                           "status":  "approval_pending",
+                           "external_id":  null,
+                           "note":  "New task, awaiting HITL approval.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-suite-SUITE-01",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "suite",
+                           "local_id":  "SUITE-01",
+                           "payload_hash":  "e1ac49ddc8ec344c0340829c5ec85a41831129768d1d5664372f59562bd706d5",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-suite-SUITE-02",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "suite",
+                           "local_id":  "SUITE-02",
+                           "payload_hash":  "65ef5d1600472dac5c3e5efdc245757a7ab90dee9a174404f86b56a8901a0475",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-suite-SUITE-03",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "suite",
+                           "local_id":  "SUITE-03",
+                           "payload_hash":  "f41ee0e39b37de387836069506550bf8b88a9a905871f7e0cc3387be4b02d2e5",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-suite-SUITE-04",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "suite",
+                           "local_id":  "SUITE-04",
+                           "payload_hash":  "67cba7feddf8afe33f279d4c0a18880c7e33ed20f231c4dcb263c2d9ff306c9b",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-suite-SUITE-05",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "suite",
+                           "local_id":  "SUITE-05",
+                           "payload_hash":  "2cd75725122101c76ce228305002e440032709de470c981f2a82c9e6df55fa85",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-suite-SUITE-06",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "suite",
+                           "local_id":  "SUITE-06",
+                           "payload_hash":  "cb2727bef269f5fe30958458a11a1cad7e5e1ee2735e7bfc650e4fd8d18520d2",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-001",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-001",
+                           "payload_hash":  "759773827f48ea9de282842f078158376405080b2d34436487b8194ea0c5d60c",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-002",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-002",
+                           "payload_hash":  "9a953f34e33ab9957f47a3a5c0f53c3589a11772edf92274fd9d28ee66e091cc",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-003",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-003",
+                           "payload_hash":  "54fdbbe23e1ffc87e5623a921e85aca8968f19edff72c5a04e781642bd2a06d7",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-004",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-004",
+                           "payload_hash":  "5fe850572705e3c6939d3e4a042cea7d7e5f8d28ada53f1af53f0bc58db5bd11",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-005",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-005",
+                           "payload_hash":  "d5d23c231551b25c2385b2bb8a126fd871a1efe07f23eed2d72fa06f3c15cdb4",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-006",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-006",
+                           "payload_hash":  "458588e81f23113cdf6928b90bd8f9bae6e27376c52a49b0f861855b8c6531fe",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-007",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-007",
+                           "payload_hash":  "aa3086de4266ee623964bfdc66c85548675722717ec824b02305829f1d8b13d5",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-008",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-008",
+                           "payload_hash":  "a5ebfa1a8cd810ad8d82fc707acb472f77b82057ca6730bf0dbcd801d656ed69",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-009",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-009",
+                           "payload_hash":  "d5b48e48c6a5e813132721b2f489ad03746c33c622e450117110040c62612dcf",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-010",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-010",
+                           "payload_hash":  "4334585c96f82f5a783facc2001efe45497bdbde1e4e51b7cd7aa88837757d00",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-011",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-011",
+                           "payload_hash":  "1f04fa6d505c844293abf6e532dcb538f68334731cef014d17e33244c9b51e89",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-012",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-012",
+                           "payload_hash":  "9bb061e907ddf686dcbd7c4227a1c142fda2edbb30c6c2848782fe02e3238e9a",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-013",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-013",
+                           "payload_hash":  "1660e2155053a16298b418d5ac2c14e962c127012b433791f5ae8c0f31114aa1",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-014",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-014",
+                           "payload_hash":  "337611c7b49e36c3097648ac9727a37d83a8474d245bbc7324ac5d4524170153",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-015",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-015",
+                           "payload_hash":  "f24067e4811121d5437fb376a5085c77a6d24d2fe0c82c2af1c7d42079a334d4",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-016",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-016",
+                           "payload_hash":  "9cd2e2fb3d54d204ac1a26f36c8687df7e95df3850a9e251b59ca22d7b9baea3",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-017",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-017",
+                           "payload_hash":  "9f336ea2a074cd4b17a51ecf97793dab2e174b33554a7288a4c73e3383699fb4",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-018",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-018",
+                           "payload_hash":  "b917b2262c61e9ad696f5570b65407fc79a5da6470cd90667b3c030cc9106a8d",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-019",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-019",
+                           "payload_hash":  "f657f60b76319a0e6be46128e8c45a49f9ca0ff7ec786c91581f8df4f366ba20",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-020",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-020",
+                           "payload_hash":  "4592f44b980dcdf6c044df5bde4a1d90c801d28b43c0631696ff9842916be3f0",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-021",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-021",
+                           "payload_hash":  "97feff9c4b36f0577c91477f7f96f06bcb0140d2ca47a9f272b266b0e7733961",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-022",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-022",
+                           "payload_hash":  "a4d49ea8af1abcf865b753e68bb9ad38dd1ec1d486f7cc3eebbb932f0c773f19",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-023",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-023",
+                           "payload_hash":  "e7bd8ac7a1e272280ad384ae15cbb8ab364312aaa22942d391c3af3e3e7324fb",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-024",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-024",
+                           "payload_hash":  "93cd70f410a19f6ce135ea7d85351602784a91902078cb66436b8ca6b206bf5c",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-025",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-025",
+                           "payload_hash":  "4740075c2068f4e0ab6fe1e0b44387fed3dab04e96074544679e3c85b63c9a5e",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-026",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-026",
+                           "payload_hash":  "5842df49a0b98ca91fea18bee4143e4c60c49fcf0daa67867651e049357def66",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-027",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-027",
+                           "payload_hash":  "e9eeef898c05f78d6071cc65e98e995c97506330bbf7dcdad2b0611dded2f230",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-028",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-028",
+                           "payload_hash":  "5a6769b83f42851b82d8b9ef2154af62b6551b38f6a5fd97877b74341a8dfef7",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-029",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-029",
+                           "payload_hash":  "252ba4163d6653b22d5c6b2077e5c0df0d86ca1f2990c0ba445e52cf19f225db",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-030",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-030",
+                           "payload_hash":  "c41f3fd0965800576166f39ac20fb38d8cf6b0b2d304f2bf4c17484c7486b20b",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-031",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-031",
+                           "payload_hash":  "5005de99ba80745647445ba650e9bb474783f8f6bfd05b21c5e09c9bbbb4c227",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-032",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-032",
+                           "payload_hash":  "bb884f5b67d1cb8a5c4a5948586f102d92bb58dd6fee5e93afd4e6c8149ea25a",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-033",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-033",
+                           "payload_hash":  "bc85b7927bc56dd03884e4a4f196a798a2f0236376e89efb6a9dd2593c07e1f8",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-034",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-034",
+                           "payload_hash":  "8d3bcd4873ef19cb8b8a08376c780beec88cdd74d15f2ac513f525ef96009ece",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-035",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-035",
+                           "payload_hash":  "63c623227e752304cf5ccf0dea6c261619d7060b59678e4483f041561c331ae5",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-036",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-036",
+                           "payload_hash":  "71f9ae2d2cc6182a20c7f5aa684f79dbf5e093bc9ded7a53ca9c501cb96afe99",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-037",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-037",
+                           "payload_hash":  "562b61bf30197aa4e2e3f74507928cefee4fd3532526f26b590bdda9056d465b",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-038",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-038",
+                           "payload_hash":  "98f7820377941004489263884d25df1ec2e1e65bf5aa35dc7ea018c3899cdbe6",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-039",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-039",
+                           "payload_hash":  "424ad85dfdbd1b639e9635f8ee3916dd7fd25af308ec533c8b4d8fc9c8ad535b",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-040",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-040",
+                           "payload_hash":  "5a16345b9214ee65c69aab3971b66f4f910422fe239c20597e0997a52bec3d36",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-041",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-041",
+                           "payload_hash":  "437e25df3974dbd5e3d99d559547038fb00a44244274772bffbe7f76236b0cfb",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-042",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-042",
+                           "payload_hash":  "d7d7fe43ecf3b6d9e50ad36ec1b857f277fae5d87141433aa355122ef2a00abb",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-043",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-043",
+                           "payload_hash":  "3a82aa7f6f426916e49e2ee144909a8aa0db110c549879426fe0be63f7a26ea3",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-044",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-044",
+                           "payload_hash":  "94b92e5f2c9e14c28e75aab77ef43a87e57edba5552697bddae56f7c7d1d63d9",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-045",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-045",
+                           "payload_hash":  "56a42c03ba356ea4c5ffa2a0ba504205cf90f64a79841eb399a2d2a94c6a7064",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-046",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-046",
+                           "payload_hash":  "4c65127f8f0a2453cecefb3fe7d37c6a6a405f9f42feb14eaef2ee0bb9dbc16c",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-047",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-047",
+                           "payload_hash":  "cc3550de272f963505b267523c8ee748b4a8ae54d28cb7b930b20fb967af57df",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-048",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-048",
+                           "payload_hash":  "0d9b59c53ca8edb2296ebca3f153f7c120ab5c4e1efac1df05118156161adc1c",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-049",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-049",
+                           "payload_hash":  "dba9d15614bbe055464f00afb4d2c583cc6433c7c752f95f537d7dddf4ab1888",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-050",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-050",
+                           "payload_hash":  "2c4dc1e32591f2ac2b5ad449683d460aebcb7bdb95d37ce0e9715ac20a216db5",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-051",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-051",
+                           "payload_hash":  "7b154c3e6d676a73c9ae8e7a72f432e6d78bb6bfe4bea511689b1c7493da185d",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-052",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-052",
+                           "payload_hash":  "d871b4206b63984717b069d63dbeb9e9ed06fd355f48fe2c94b95f614fb514f4",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-053",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-053",
+                           "payload_hash":  "3da4d325f9c1e14353365f55c661e82e699d9ba4f9408d8f073ed0fccdce94df",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-054",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-054",
+                           "payload_hash":  "d921ebddf473370499ce34b5a3ed791ce9cf88777c7b6580107e2de8e2e33b15",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-055",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-055",
+                           "payload_hash":  "e665e92694ed05bf44c4c61d9bc9be294939ec9a7bd3455980636ba5926f6f72",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-056",
+                           "target_system":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-056",
+                           "payload_hash":  "06dd3135776a0645c3268e9fbea5af44e163cc4d408ed8a99535994305b5e96c",
+                           "status":  "planned",
+                           "external_id":  null,
+                           "note":  "Qase API unavailable (QASE_API_TOKEN missing); reconciliation and write blocked.",
+                           "updated_at":  "2026-12-13T18:45:00Z"
+                       }
+                   ],
+    "reconciliation":  {
+                           "prior_runs":  [
+                                              {
+                                                  "run_id":  "run-20261213T144905Z-589825",
+                                                  "note":  "Полный флоу по v1: созданы KAN-1…KAN-6 и Qase TESTAI сьюты 1–5 / кейсы 1–23."
+                                              },
+                                              {
+                                                  "run_id":  "run-20261213T171838Z-589825",
+                                                  "note":  "Повторный run по v1: dry-run показал дубли, write не выполнялись."
+                                              }
+                                          ],
+                           "jira":  {
+                                        "project":  "KAN",
+                                        "checked_at":  "2026-12-13T18:31:06Z",
+                                        "checked_by":  "searchJiraIssuesUsingJql project = KAN",
+                                        "existing_issues":  [
+                                                                {
+                                                                    "key":  "KAN-1",
+                                                                    "summary":  "Просмотр списка заказов в разделе «Мои заказы»",
+                                                                    "labels":  [
+                                                                                   "LK",
+                                                                                   "REQ-001"
+                                                                               ]
+                                                                },
+                                                                {
+                                                                    "key":  "KAN-2",
+                                                                    "summary":  "Фильтрация списка заказов по статусу",
+                                                                    "labels":  [
+                                                                                   "LK",
+                                                                                   "REQ-002"
+                                                                               ]
+                                                                },
+                                                                {
+                                                                    "key":  "KAN-3",
+                                                                    "summary":  "Управление подпиской на email-рассылку в личном кабинете",
+                                                                    "labels":  [
+                                                                                   "LK",
+                                                                                   "REQ-004"
+                                                                               ]
+                                                                },
+                                                                {
+                                                                    "key":  "KAN-4",
+                                                                    "summary":  "Смена пароля в разделе «Безопасность»",
+                                                                    "labels":  [
+                                                                                   "LK",
+                                                                                   "REQ-005"
+                                                                               ]
+                                                                },
+                                                                {
+                                                                    "key":  "KAN-5",
+                                                                    "summary":  "Email-уведомление пользователя при изменении статуса заказа",
+                                                                    "labels":  [
+                                                                                   "LK",
+                                                                                   "REQ-007"
+                                                                               ]
+                                                                },
+                                                                {
+                                                                    "key":  "KAN-6",
+                                                                    "summary":  "Блокировка аккаунта на 15 минут после 5 неудачных попыток входа",
+                                                                    "labels":  [
+                                                                                   "LK",
+                                                                                   "REQ-009"
+                                                                               ]
+                                                                }
+                                                            ],
+                                        "ready_req_coverage":  {
+                                                                   "covered_by_existing":  [
+                                                                                               "REQ-002",
+                                                                                               "REQ-004",
+                                                                                               "REQ-005",
+                                                                                               "REQ-007",
+                                                                                               "REQ-009"
+                                                                                           ],
+                                                                   "not_covered":  [
+                                                                                       "REQ-011",
+                                                                                       "REQ-013",
+                                                                                       "REQ-014",
+                                                                                       "REQ-015",
+                                                                                       "REQ-016"
+                                                                                   ]
+                                                               },
+                                        "duplicate_risk":  "high — v1 уже покрывал REQ-001, 002, 004, 005, 007, 009"
+                                    },
+                           "qase":  {
+                                        "project":  "TESTAI",
+                                        "checked_at":  "2026-12-13T18:30:40Z",
+                                        "status":  "blocked_tool_unavailable",
+                                        "detail":  "QASE_API_TOKEN не задан в окружении: qase_list возвращает ошибку «QASE_API_TOKEN environment variable is required». Reconciliation и read-back в Qase невозможны до появления токена.",
+                                        "prior_run_reference":  "run-20261213T144905Z-589825: сьюты 1–5, кейсы 1–23 (по данным прошлого run, не перепроверено)"
+                                    }
+                       },
+    "risks":  [
+                  {
+                      "id":  "RISK-SECRET-1",
+                      "type":  "security",
+                      "detail":  "В источнике (REQ-005 и 6.5) присутствует пароль тестовой среды в открытом виде. Значение не перенесено в артефакты. Требуется решение владельца требований и безопасный канал передачи тестовых данных.",
+                      "source_ref":  "confluence:589825@v2#REQ-005, confluence:589825@v2#6.5"
+                  },
+                  {
+                      "id":  "RISK-CONFLICT-1",
+                      "type":  "conflict",
+                      "detail":  "REQ-008 (экспорт только при подтверждённом email) и REQ-010 (экспорт всем авторизованным) несовместимы; 6.5 содержит только рекомендацию, решения PO нет.",
+                      "source_ref":  "confluence:589825@v2#REQ-008, confluence:589825@v2#REQ-010"
+                  },
+                  {
+                      "id":  "RISK-DRAFT-1",
+                      "type":  "process",
+                      "detail":  "Документ в статусе Draft; формулировки не финальны.",
+                      "source_ref":  "confluence:589825@v2"
+                  },
+                  {
+                      "id":  "RISK-QASE-1",
+                      "type":  "tooling",
+                      "detail":  "Qase MCP недоступен (нет QASE_API_TOKEN): нельзя ни проверить дубли, ни выполнить write/read-back. Qase-часть флоу ограничена локальным дизайном.",
+                      "source_ref":  "environment:QASE_API_TOKEN"
+                  },
+                  {
+                      "id":  "RISK-TOOL-1",
+                      "type":  "tooling",
+                      "detail":  "Локальный инструмент confluence_get_page не работает (нет CONFLUENCE_* env); страница прочитана через Atlassian MCP.",
+                      "source_ref":  "environment:CONFLUENCE_URL"
+                  }
+              ],
+    "checkpoints":  [
+                        {
+                            "at":  "2026-12-13T18:29:02Z",
+                            "stage":  "requirements_normalization",
+                            "detail":  "state инициализирован, source_page.md и requirements.md записаны. Следующий шаг — requirement-review."
+                        },
+                        {
+                            "at":  "2026-12-13T18:31:06Z",
+                            "stage":  "gate1_hitl_pending",
+                            "detail":  "Gate 1 проверен (not_passed). Jira read-back выполнен (KAN-1…KAN-6). Qase недоступен. Ожидается HITL-подтверждение на продолжение по ready-подмножеству и на write-операции."
+                        },
+                        {
+                            "at":  "2026-12-13T18:45:00Z",
+                            "stage":  "dry_run_ready",
+                            "detail":  "task-design и test-design завершены и проверены. Gates 2/3 — passed_conditional. Dry-run: 13 Jira (7 new, 6 duplicate/outdated), 62 Qase (reconciliation невозможен). 75 payload_hash рассчитаны. Ожидается approval."
+                        },
+                        {
+                            "at":  "2026-12-13T18:52:00Z",
+                            "stage":  "summary_written",
+                            "detail":  "summary.md и open_questions_for_po.md записаны; state помечен paused_pending_approval. Gate 4 not_started, Gate 5 pending. Внешних write-операций не было."
+                        }
+                    ],
+    "next_action":  "Получить HITL approval: частичный scope Gate 1 + создание TASK-007…TASK-013 в KAN (7 операций, payload_hash в dry_run_preview.md) + решение по устаревшим KAN-2…KAN-6 + QASE_API_TOKEN либо отсрочка Qase. Без approval write не выполняются."
+}

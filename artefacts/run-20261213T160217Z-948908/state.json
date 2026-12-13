@@ -1,0 +1,337 @@
+{
+  "run_id": "run-20261213T160217Z-948908",
+  "created_at": "2026-12-13T16:02:17.968Z",
+  "updated_at": "2026-12-13T16:03:12.353Z",
+  "status": "completed",
+  "current_stage": "12. Quality Gate №5 — пройден",
+  "inputs": {
+    "requirements_source": {
+      "type": "confluence_page",
+      "page_id": "589825",
+      "url": "https://dmitrylitvinovich.atlassian.net/wiki/spaces/~5dc7f89237249a0c692fcf7f/pages/589825",
+      "site_host": "dmitrylitvinovich.atlassian.net",
+      "cloud_id": "9dab72f4-c5fd-48a0-b5d7-1ad7097853c4",
+      "document_version": 1,
+      "document_status": "Draft",
+      "snapshot_token": "v:1"
+    },
+    "jira_project_key": "SCRUM",
+    "qase_project_code": "TESTAI",
+    "artifacts_dir": "artefacts/run-20261213T160217Z-948908/"
+  },
+  "stages": [
+    {
+      "id": 1,
+      "name": "state.json",
+      "status": "done"
+    },
+    {
+      "id": 2,
+      "name": "inputs",
+      "status": "done"
+    },
+    {
+      "id": 3,
+      "name": "requirements",
+      "status": "done",
+      "artifact": "requirements.md"
+    },
+    {
+      "id": 4,
+      "name": "requirement-review",
+      "status": "done",
+      "artifacts": [
+        "requirements_review.md",
+        "requirements_review.json"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "quality-gate-1",
+      "status": "done",
+      "note": "partial: ready 6 / blocked 5; пользователь подтвердил продолжение по ready"
+    },
+    {
+      "id": 6,
+      "name": "task-design + test-design",
+      "status": "done",
+      "artifacts": [
+        "jira_tasks.json",
+        "test_model.json"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "quality-gates-2-3",
+      "status": "done"
+    },
+    {
+      "id": 8,
+      "name": "user-confirmation",
+      "status": "done"
+    },
+    {
+      "id": 9,
+      "name": "create-in-jira-qase",
+      "status": "done",
+      "note": "write-операции не выполнялись: все элементы найдены как дубликаты"
+    },
+    {
+      "id": 10,
+      "name": "quality-gate-4",
+      "status": "done"
+    },
+    {
+      "id": 11,
+      "name": "summary",
+      "status": "done",
+      "artifact": "summary.md"
+    },
+    {
+      "id": 12,
+      "name": "quality-gate-5",
+      "status": "done"
+    }
+  ],
+  "created_entities": {
+    "jira_issues": [
+      {
+        "local_id": "TASK-1",
+        "key": "KAN-1",
+        "id": "10000",
+        "req": [
+          "REQ-001"
+        ],
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "local_id": "TASK-2",
+        "key": "KAN-2",
+        "id": "10001",
+        "req": [
+          "REQ-002"
+        ],
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "local_id": "TASK-3",
+        "key": "KAN-3",
+        "id": "10002",
+        "req": [
+          "REQ-004"
+        ],
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "local_id": "TASK-4",
+        "key": "KAN-4",
+        "id": "10003",
+        "req": [
+          "REQ-005"
+        ],
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "local_id": "TASK-5",
+        "key": "KAN-5",
+        "id": "10004",
+        "req": [
+          "REQ-007"
+        ],
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "local_id": "TASK-6",
+        "key": "KAN-6",
+        "id": "10005",
+        "req": [
+          "REQ-009"
+        ],
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      }
+    ],
+    "qase_suites": [
+      {
+        "qase_id": 1,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 2,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 3,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 4,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 5,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      }
+    ],
+    "qase_cases": [
+      {
+        "qase_id": 1,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 2,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 3,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 4,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 5,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 6,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 7,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 8,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 9,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 10,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 11,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 12,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 13,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 14,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 15,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 16,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 17,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 18,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 19,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 20,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 21,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 22,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      },
+      {
+        "qase_id": 23,
+        "origin": "run-20261213T144905Z-589825",
+        "action": "skipped_duplicate"
+      }
+    ],
+    "duplicates_skipped": {
+      "jira": 6,
+      "suites": 5,
+      "cases": 23
+    }
+  },
+  "open_questions": [
+    "V-001",
+    "V-002",
+    "V-003",
+    "V-004",
+    "V-005",
+    "V-006"
+  ],
+  "notes": [
+    "Повторный запуск full flow, источник версии 1 без изменений.",
+    "Дизайн воспроизведён; Gates 2-3 пройдены.",
+    "Idempotency: 6 задач, 5 сьютов, 23 кейса найдены как дубликаты, write-операции не выполнялись.",
+    "Gate 5 пройден."
+  ],
+  "blockers": [
+    {
+      "id": "BLK-001",
+      "type": "confidential_data_in_source",
+      "status": "accepted_by_user",
+      "description": "Пароль в REQ-005 замаскирован (Tes*******123), в Jira/Qase не перенесён."
+    },
+    {
+      "id": "BLK-002",
+      "type": "input_mismatch",
+      "status": "resolved",
+      "description": "Проект SCRUM недоступен; пользователь ранее подтвердил KAN; в этом run создание не требовалось — все задачи уже в KAN."
+    }
+  ]
+}

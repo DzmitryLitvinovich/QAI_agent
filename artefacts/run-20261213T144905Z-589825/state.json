@@ -1,0 +1,100 @@
+{
+  "run_id": "run-20261213T144905Z-589825",
+  "created_at": "2026-12-13T14:49:05Z",
+  "updated_at": "2026-12-13T15:30:00Z",
+  "status": "completed",
+  "current_stage": "12. Quality Gate №5 — пройден",
+  "inputs": {
+    "requirements_source": {
+      "type": "confluence_page",
+      "page_id": "589825",
+      "url": "https://dmitrylitvinovich.atlassian.net/wiki/spaces/~5dc7f89237249a0c692fcf7f/pages/589825",
+      "site_host": "dmitrylitvinovich.atlassian.net",
+      "cloud_id": "9dab72f4-c5fd-48a0-b5d7-1ad7097853c4",
+      "document_version": 1,
+      "document_status": "Draft"
+    },
+    "jira_project_key": "SCRUM",
+    "jira_project_key_resolved": "KAN",
+    "qase_project_code": "TESTAI",
+    "artifacts_dir": "artefacts/run-20261213T144905Z-589825/"
+  },
+  "stages": [
+    { "id": 1, "name": "state.json", "status": "done" },
+    { "id": 2, "name": "inputs", "status": "done" },
+    { "id": 3, "name": "requirements", "status": "done", "artifact": "requirements.md" },
+    { "id": 4, "name": "requirement-review", "status": "done", "artifacts": ["requirements_review.md", "requirements_review.json"] },
+    { "id": 5, "name": "quality-gate-1", "status": "done", "note": "partial: ready 6 / blocked 5; пользователь подтвердил продолжение только с ready" },
+    { "id": 6, "name": "task-design + test-design", "status": "done", "artifacts": ["jira_tasks.json", "test_model.json"] },
+    { "id": 7, "name": "quality-gates-2-3", "status": "done" },
+    { "id": 8, "name": "user-confirmation", "status": "done", "note": "пользователь подтвердил создание всех 6 задач и 23 кейсов; проект Jira — KAN" },
+    { "id": 9, "name": "create-in-jira-qase", "status": "done" },
+    { "id": 10, "name": "quality-gate-4", "status": "done" },
+    { "id": 11, "name": "summary", "status": "done", "artifact": "summary.md" },
+    { "id": 12, "name": "quality-gate-5", "status": "done" }
+  ],
+  "created_entities": {
+    "jira_issues": [
+      { "local_id": "TASK-1", "key": "KAN-1", "id": "10000", "type": "История", "req": ["REQ-001"], "summary": "Просмотр списка заказов в разделе «Мои заказы»" },
+      { "local_id": "TASK-2", "key": "KAN-2", "id": "10001", "type": "История", "req": ["REQ-002"], "summary": "Фильтрация списка заказов по статусу" },
+      { "local_id": "TASK-3", "key": "KAN-3", "id": "10002", "type": "История", "req": ["REQ-004"], "summary": "Управление подпиской на email-рассылку в личном кабинете" },
+      { "local_id": "TASK-4", "key": "KAN-4", "id": "10003", "type": "История", "req": ["REQ-005"], "summary": "Смена пароля в разделе «Безопасность»" },
+      { "local_id": "TASK-5", "key": "KAN-5", "id": "10004", "type": "Задача", "req": ["REQ-007"], "summary": "Email-уведомление пользователя при изменении статуса заказа" },
+      { "local_id": "TASK-6", "key": "KAN-6", "id": "10005", "type": "Задача", "req": ["REQ-009"], "summary": "Блокировка аккаунта на 15 минут после 5 неудачных попыток входа" }
+    ],
+    "qase_suites": [
+      { "local_id": "SUITE-1", "id": 1, "title": "Личный кабинет: Мои заказы" },
+      { "local_id": "SUITE-2", "id": 2, "title": "Личный кабинет: Подписка на рассылку" },
+      { "local_id": "SUITE-3", "id": 3, "title": "Личный кабинет: Смена пароля" },
+      { "local_id": "SUITE-4", "id": 4, "title": "Личный кабинет: Вход и блокировка аккаунта" },
+      { "local_id": "SUITE-5", "id": 5, "title": "Личный кабинет: Уведомления о статусе заказа" }
+    ],
+    "qase_cases": [
+      { "local_id": "TC-1", "id": 1, "suite_id": 1, "req": ["REQ-001"] },
+      { "local_id": "TC-2", "id": 2, "suite_id": 1, "req": ["REQ-001"] },
+      { "local_id": "TC-3", "id": 3, "suite_id": 1, "req": ["REQ-001"] },
+      { "local_id": "TC-4", "id": 4, "suite_id": 1, "req": ["REQ-002"] },
+      { "local_id": "TC-5", "id": 5, "suite_id": 1, "req": ["REQ-002"] },
+      { "local_id": "TC-6", "id": 6, "suite_id": 1, "req": ["REQ-002"] },
+      { "local_id": "TC-7", "id": 7, "suite_id": 1, "req": ["REQ-002"] },
+      { "local_id": "TC-8", "id": 8, "suite_id": 2, "req": ["REQ-004"] },
+      { "local_id": "TC-9", "id": 9, "suite_id": 2, "req": ["REQ-004"] },
+      { "local_id": "TC-10", "id": 10, "suite_id": 2, "req": ["REQ-004"] },
+      { "local_id": "TC-11", "id": 11, "suite_id": 3, "req": ["REQ-005"] },
+      { "local_id": "TC-12", "id": 12, "suite_id": 3, "req": ["REQ-005"] },
+      { "local_id": "TC-13", "id": 13, "suite_id": 3, "req": ["REQ-005"] },
+      { "local_id": "TC-14", "id": 14, "suite_id": 3, "req": ["REQ-005"] },
+      { "local_id": "TC-15", "id": 15, "suite_id": 3, "req": ["REQ-005"] },
+      { "local_id": "TC-16", "id": 16, "suite_id": 3, "req": ["REQ-005"] },
+      { "local_id": "TC-17", "id": 17, "suite_id": 3, "req": ["REQ-005"] },
+      { "local_id": "TC-18", "id": 18, "suite_id": 4, "req": ["REQ-009"] },
+      { "local_id": "TC-19", "id": 19, "suite_id": 4, "req": ["REQ-009"] },
+      { "local_id": "TC-20", "id": 20, "suite_id": 4, "req": ["REQ-009"] },
+      { "local_id": "TC-21", "id": 21, "suite_id": 4, "req": ["REQ-009"] },
+      { "local_id": "TC-22", "id": 22, "suite_id": 5, "req": ["REQ-007"] },
+      { "local_id": "TC-23", "id": 23, "suite_id": 5, "req": ["REQ-007"] }
+    ],
+    "duplicates_skipped": []
+  },
+  "blockers": [
+    { "id": "BLK-001", "stage": 3, "type": "source_unavailable", "status": "resolved", "resolved_at": "2026-12-13T15:02:00Z", "description": "Страница была недоступна; доступ выдан, тело страницы получено." },
+    { "id": "BLK-002", "stage": 5, "type": "confidential_data_in_source", "status": "accepted_by_user", "resolved_at": "2026-12-13T15:20:00Z", "description": "Пароль в REQ-005 замаскирован (Tes*******123), в Jira/Qase не перенесён. Ротация — рекомендация (PRB-005)." },
+    { "id": "BLK-003", "stage": 5, "type": "quality_gate_partial", "status": "resolved", "resolved_at": "2026-12-13T15:20:00Z", "description": "Пользователь подтвердил продолжение только по ready-требованиям." },
+    { "id": "BLK-004", "stage": 8, "type": "input_mismatch", "status": "resolved", "resolved_at": "2026-12-13T15:24:00Z", "description": "Проект SCRUM не найден; пользователь подтвердил создание в KAN (TestAI)." }
+  ],
+  "open_questions": ["V-001", "V-002", "V-003", "V-004", "V-005", "V-006"],
+  "design_summary": {
+    "tasks": 6,
+    "test_suites": 5,
+    "test_cases": 23,
+    "requirements_covered": ["REQ-001", "REQ-002", "REQ-004", "REQ-005", "REQ-007", "REQ-009"],
+    "requirements_not_covered": ["REQ-003", "REQ-006", "REQ-008", "REQ-010", "REQ-011"]
+  },
+  "notes": [
+    "2026-12-13: источник доступен, requirements.md получен (11 требований).",
+    "2026-12-13: ревью выполнено: 6 проблем (PRB-001..PRB-006) и 1 справочный риск (RISK-002).",
+    "2026-12-13: спроектированы 6 задач и 5 сьютов / 23 кейса.",
+    "2026-12-13: созданы KAN-1..KAN-6 и Qase suites 1-5, cases 1-23; обратное чтение выполнено.",
+    "2026-12-13: summary.md сформирован, Quality Gate №5 пройден."
+  ]
+}

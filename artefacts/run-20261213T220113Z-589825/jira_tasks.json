@@ -1,0 +1,309 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-20261213T220113Z-589825",
+  "generated_at": "2026-12-13T19:05:54Z",
+  "designer": "orchestrator (coverage reconciliation)",
+  "mode": "reference_only_no_new_design",
+  "basis": "Пользователь подтвердил закрытие run без записей (APPR-1): все 10 ready REQ уже покрыты существующими задачами KAN-1…KAN-11.",
+  "source": {
+    "source_ref": "confluence:589825@v2",
+    "page_id": 589825,
+    "source_version": 2,
+    "snapshot_token": "v:2",
+    "document_status": "Draft"
+  },
+  "target": {
+    "jira_project": "KAN",
+    "jira_project_name": "TestAI",
+    "issue_type": "История (10004)"
+  },
+  "design_scope": {
+    "ready_req_ids": [
+      "REQ-002",
+      "REQ-004",
+      "REQ-005",
+      "REQ-007",
+      "REQ-009",
+      "REQ-011",
+      "REQ-013",
+      "REQ-014",
+      "REQ-015",
+      "REQ-016"
+    ],
+    "blocked_req_ids": [
+      "REQ-001",
+      "REQ-003",
+      "REQ-006",
+      "REQ-008",
+      "REQ-010",
+      "REQ-012"
+    ]
+  },
+  "tasks": [],
+  "coverage": {
+    "REQ-002": [
+      {
+        "existing_issue": "KAN-2"
+      }
+    ],
+    "REQ-004": [
+      {
+        "existing_issue": "KAN-3"
+      }
+    ],
+    "REQ-005": [
+      {
+        "existing_issue": "KAN-4"
+      }
+    ],
+    "REQ-007": [
+      {
+        "existing_issue": "KAN-5"
+      }
+    ],
+    "REQ-009": [
+      {
+        "existing_issue": "KAN-6"
+      }
+    ],
+    "REQ-011": [
+      {
+        "existing_issue": "KAN-7"
+      }
+    ],
+    "REQ-013": [
+      {
+        "existing_issue": "KAN-8"
+      }
+    ],
+    "REQ-014": [
+      {
+        "existing_issue": "KAN-9"
+      }
+    ],
+    "REQ-015": [
+      {
+        "existing_issue": "KAN-10"
+      }
+    ],
+    "REQ-016": [
+      {
+        "existing_issue": "KAN-11"
+      }
+    ]
+  },
+  "coverage_summary": {
+    "ready_req_total": 10,
+    "covered_by_new_tasks": 0,
+    "covered_by_existing": 10,
+    "blocked": 6,
+    "all_req_total": 16
+  },
+  "excluded_requirements": [
+    {
+      "req_id": "REQ-002",
+      "status": "ready",
+      "reason": "covered_by_existing",
+      "existing": {
+        "jira": "KAN-2",
+        "qase_suites": [
+          1
+        ],
+        "qase_cases": "4-7"
+      },
+      "issues": []
+    },
+    {
+      "req_id": "REQ-004",
+      "status": "ready",
+      "reason": "covered_by_existing",
+      "existing": {
+        "jira": "KAN-3",
+        "qase_suites": [
+          2
+        ],
+        "qase_cases": "8-10"
+      },
+      "issues": []
+    },
+    {
+      "req_id": "REQ-005",
+      "status": "ready",
+      "reason": "covered_by_existing",
+      "existing": {
+        "jira": "KAN-4",
+        "qase_suites": [
+          3
+        ],
+        "qase_cases": "11-17"
+      },
+      "issues": []
+    },
+    {
+      "req_id": "REQ-007",
+      "status": "ready",
+      "reason": "covered_by_existing",
+      "existing": {
+        "jira": "KAN-5",
+        "qase_suites": [
+          5
+        ],
+        "qase_cases": "22-23"
+      },
+      "issues": []
+    },
+    {
+      "req_id": "REQ-009",
+      "status": "ready",
+      "reason": "covered_by_existing",
+      "existing": {
+        "jira": "KAN-6",
+        "qase_suites": [
+          4
+        ],
+        "qase_cases": "18-21"
+      },
+      "issues": []
+    },
+    {
+      "req_id": "REQ-011",
+      "status": "ready",
+      "reason": "covered_by_existing",
+      "existing": {
+        "jira": "KAN-7",
+        "qase_suites": [
+          6
+        ],
+        "qase_cases": "24-27"
+      },
+      "issues": []
+    },
+    {
+      "req_id": "REQ-013",
+      "status": "ready",
+      "reason": "covered_by_existing",
+      "existing": {
+        "jira": "KAN-8",
+        "qase_suites": [
+          7
+        ],
+        "qase_cases": "28-31"
+      },
+      "issues": []
+    },
+    {
+      "req_id": "REQ-014",
+      "status": "ready",
+      "reason": "covered_by_existing",
+      "existing": {
+        "jira": "KAN-9",
+        "qase_suites": [
+          8
+        ],
+        "qase_cases": "32-33"
+      },
+      "issues": []
+    },
+    {
+      "req_id": "REQ-015",
+      "status": "ready",
+      "reason": "covered_by_existing",
+      "existing": {
+        "jira": "KAN-10",
+        "qase_suites": [
+          8
+        ],
+        "qase_cases": "34-38"
+      },
+      "issues": []
+    },
+    {
+      "req_id": "REQ-016",
+      "status": "ready",
+      "reason": "covered_by_existing",
+      "existing": {
+        "jira": "KAN-11",
+        "qase_suites": [
+          9
+        ],
+        "qase_cases": "39-40"
+      },
+      "issues": []
+    },
+    {
+      "req_id": "REQ-001",
+      "status": "ambiguous",
+      "reason": "covered_by_existing + blocked_at_gate1",
+      "existing": {
+        "jira": "KAN-1",
+        "qase_suites": [
+          1
+        ],
+        "qase_cases": "1-7"
+      },
+      "issues": [
+        "ISS-001"
+      ]
+    },
+    {
+      "req_id": "REQ-003",
+      "status": "conflict",
+      "reason": "blocked_at_gate1",
+      "issues": [
+        "ISS-002",
+        "ISS-003"
+      ]
+    },
+    {
+      "req_id": "REQ-006",
+      "status": "ambiguous",
+      "reason": "blocked_at_gate1",
+      "issues": [
+        "ISS-004"
+      ]
+    },
+    {
+      "req_id": "REQ-008",
+      "status": "conflict",
+      "reason": "blocked_at_gate1",
+      "issues": [
+        "ISS-005",
+        "ISS-009"
+      ]
+    },
+    {
+      "req_id": "REQ-010",
+      "status": "conflict",
+      "reason": "blocked_at_gate1",
+      "issues": [
+        "ISS-006"
+      ]
+    },
+    {
+      "req_id": "REQ-012",
+      "status": "incomplete",
+      "reason": "blocked_at_gate1",
+      "issues": [
+        "ISS-007",
+        "ISS-008"
+      ]
+    }
+  ],
+  "duplicate_precheck": {
+    "checked_at": "2026-12-13T19:05:00Z",
+    "method": "searchJiraIssuesUsingJql: project = KAN ORDER BY key ASC",
+    "existing_issues": 11,
+    "result": "duplicate_all — любая новая задача по ready REQ дублировала бы существующую"
+  },
+  "previous_run_artifacts": {
+    "run_id": "run-20261213T213908Z-589825",
+    "jira_tasks": "run-20261213T213908Z-589825/jira_tasks.json",
+    "created_issues": [
+      "TASK-001",
+      "TASK-002",
+      "TASK-003",
+      "TASK-004",
+      "TASK-005"
+    ]
+  }
+}

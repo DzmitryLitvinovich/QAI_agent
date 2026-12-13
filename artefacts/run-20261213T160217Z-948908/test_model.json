@@ -1,0 +1,954 @@
+{
+  "run_id": "run-20261213T160217Z-948908",
+  "designed_at": "2026-12-13",
+  "source_ref": {
+    "type": "confluence_page",
+    "page_id": "589825",
+    "url": "https://dmitrylitvinovich.atlassian.net/wiki/spaces/~5dc7f89237249a0c692fcf7f/pages/589825",
+    "version": 1
+  },
+  "target_system": {
+    "project_code": "TESTAI",
+    "project_title": "testAi",
+    "existing_suites": 0,
+    "existing_cases": 0,
+    "existing_custom_fields": 0,
+    "required_fields_note": "В проекте TESTAI нет обязательных кастомных полей; REQ и техника тест-дизайна передаются через tags и description.",
+    "duplicate_check": {
+      "performed_at": "2026-12-13",
+      "suites": 5,
+      "cases": 23,
+      "result": "все 5 сьютов и 23 кейса уже существуют (созданы run-20261213T144905Z-589825): совпадение title"
+    }
+  },
+  "suites": [
+    {
+      "local_id": "SUITE-1",
+      "title": "Личный кабинет: Мои заказы",
+      "req": [
+        "REQ-001",
+        "REQ-002"
+      ]
+    },
+    {
+      "local_id": "SUITE-2",
+      "title": "Личный кабинет: Подписка на рассылку",
+      "req": [
+        "REQ-004"
+      ]
+    },
+    {
+      "local_id": "SUITE-3",
+      "title": "Личный кабинет: Смена пароля",
+      "req": [
+        "REQ-005"
+      ]
+    },
+    {
+      "local_id": "SUITE-4",
+      "title": "Личный кабинет: Вход и блокировка аккаунта",
+      "req": [
+        "REQ-009"
+      ]
+    },
+    {
+      "local_id": "SUITE-5",
+      "title": "Личный кабинет: Уведомления о статусе заказа",
+      "req": [
+        "REQ-007"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "local_id": "TC-1",
+      "suite": "SUITE-1",
+      "title": "Список заказов: отображение полей номер, дата, сумма, статус",
+      "type": "positive",
+      "technique": "классы эквивалентности",
+      "priority": "high",
+      "severity": "critical",
+      "qase_type": "functional",
+      "tags": [
+        "REQ-001",
+        "eq-classes",
+        "positive"
+      ],
+      "automation": "manual",
+      "description": "Проверяет REQ-001: состав записи списка заказов и принадлежность заказов текущему пользователю.",
+      "preconditions": "Пользователь авторизован в ЛК. У пользователя есть минимум 2 заказа. В системе есть заказы другого пользователя.",
+      "steps": [
+        {
+          "action": "Открыть личный кабинет и перейти в раздел «Мои заказы»",
+          "expected_result": "Открывается список заказов текущего пользователя"
+        },
+        {
+          "action": "Проверить состав каждой записи списка",
+          "expected_result": "Каждая запись содержит номер заказа, дату, сумму и статус"
+        },
+        {
+          "action": "Проверить принадлежность заказов",
+          "expected_result": "В списке только заказы текущего пользователя, заказов другого пользователя нет"
+        }
+      ]
+    },
+    {
+      "local_id": "TC-2",
+      "suite": "SUITE-1",
+      "title": "Список заказов: сортировка по дате создания, сначала новые",
+      "type": "positive",
+      "technique": "анализ граничных значений (порядок)",
+      "priority": "medium",
+      "severity": "major",
+      "qase_type": "functional",
+      "tags": [
+        "REQ-001",
+        "ordering",
+        "positive"
+      ],
+      "automation": "manual",
+      "description": "Проверяет REQ-001: сортировка списка по дате создания заказа по убыванию.",
+      "preconditions": "Пользователь авторизован. У пользователя минимум 3 заказа с разными датами создания (например, созданные в разные дни).",
+      "steps": [
+        {
+          "action": "Открыть раздел «Мои заказы»",
+          "expected_result": "Список заказов отображается"
+        },
+        {
+          "action": "Сравнить порядок записей и их даты создания",
+          "expected_result": "Первой идёт запись с самой поздней датой создания, далее по убыванию даты (сначала новые)"
+        }
+      ]
+    },
+    {
+      "local_id": "TC-3",
+      "suite": "SUITE-1",
+      "title": "Список заказов: пустое состояние при отсутствии заказов",
+      "type": "boundary",
+      "technique": "классы эквивалентности (пустой список)",
+      "priority": "medium",
+      "severity": "major",
+      "qase_type": "functional",
+      "tags": [
+        "REQ-001",
+        "empty-state",
+        "boundary"
+      ],
+      "automation": "manual",
+      "description": "Проверяет REQ-001: сообщение при отсутствии заказов.",
+      "preconditions": "Пользователь авторизован. У пользователя нет ни одного заказа.",
+      "steps": [
+        {
+          "action": "Открыть раздел «Мои заказы»",
+          "expected_result": "Отображается сообщение «У вас пока нет заказов»"
+        }
+      ]
+    },
+    {
+      "local_id": "TC-4",
+      "suite": "SUITE-1",
+      "title": "Фильтр заказов: выбор одного статуса",
+      "type": "positive",
+      "technique": "классы эквивалентности",
+      "priority": "high",
+      "severity": "critical",
+      "qase_type": "functional",
+      "tags": [
+        "REQ-002",
+        "filter",
+        "positive"
+      ],
+      "automation": "manual",
+      "description": "Проверяет REQ-002: фильтрация по одному статусу.",
+      "preconditions": "Пользователь авторизован. У пользователя есть заказы минимум в трёх разных статусах, в том числе минимум 2 заказа в статусе «Отправлен».",
+      "steps": [
+        {
+          "action": "Открыть раздел «Мои заказы»",
+          "expected_result": "Отображается полный список заказов"
+        },
+        {
+          "action": "Выбрать в фильтре статус «Отправлен»",
+          "expected_result": "В списке остаются только заказы со статусом «Отправлен», иных статусов нет"
+        }
+      ]
+    },
+    {
+      "local_id": "TC-5",
+      "suite": "SUITE-1",
+      "title": "Фильтр заказов: выбор нескольких статусов одновременно",
+      "type": "positive",
+      "technique": "таблица решений",
+      "priority": "high",
+      "severity": "critical",
+      "qase_type": "functional",
+      "tags": [
+        "REQ-002",
+        "filter",
+        "multi-select",
+        "positive"
+      ],
+      "automation": "manual",
+      "description": "Проверяет REQ-002: множественный выбор статусов в фильтре.",
+      "preconditions": "Пользователь авторизован. У пользователя есть заказы в статусах «Новый», «В обработке», «Отправлен», «Доставлен», «Отменён».",
+      "steps": [
+        {
+          "action": "Открыть раздел «Мои заказы»",
+          "expected_result": "Отображается полный список заказов"
+        },
+        {
+          "action": "Выбрать одновременно статусы «Новый» и «Отменён»",
+          "expected_result": "В списке только заказы со статусами «Новый» или «Отменён»; заказов с другими статусами нет"
+        },
+        {
+          "action": "Добавить к выбору статус «Доставлен»",
+          "expected_result": "В списке заказы со статусами «Новый», «Отменён» или «Доставлен», иных статусов нет"
+        }
+      ]
+    },
+    {
+      "local_id": "TC-6",
+      "suite": "SUITE-1",
+      "title": "Фильтр заказов: снятие всех фильтров возвращает полный список",
+      "type": "positive",
+      "technique": "переходы состояний",
+      "priority": "high",
+      "severity": "major",
+      "qase_type": "functional",
+      "tags": [
+        "REQ-002",
+        "filter-reset",
+        "positive"
+      ],
+      "automation": "manual",
+      "description": "Проверяет REQ-002: поведение при снятии всех фильтров.",
+      "preconditions": "Пользователь авторизован. У пользователя есть заказы минимум в трёх разных статусах.",
+      "steps": [
+        {
+          "action": "Открыть раздел «Мои заказы» и выбрать два статуса в фильтре",
+          "expected_result": "Список отфильтрован по выбранным статусам"
+        },
+        {
+          "action": "Снять все выбранные фильтры",
+          "expected_result": "Отображается полный список заказов пользователя, количество записей равно общему количеству заказов"
+        }
+      ]
+    },
+    {
+      "local_id": "TC-7",
+      "suite": "SUITE-1",
+      "title": "Фильтр заказов: выбранный статус без подходящих заказов",
+      "type": "negative",
+      "technique": "классы эквивалентности (пустой результат)",
+      "priority": "medium",
+      "severity": "major",
+      "qase_type": "functional",
+      "tags": [
+        "REQ-002",
+        "filter",
+        "negative"
+      ],
+      "automation": "manual",
+      "description": "Проверяет REQ-002: результат фильтрации по статусу, по которому у пользователя нет заказов.",
+      "preconditions": "Пользователь авторизован. У пользователя нет ни одного заказа в статусе «Отменён», но есть заказы в других статусах.",
+      "steps": [
+        {
+          "action": "Открыть раздел «Мои заказы»",
+          "expected_result": "Отображается список заказов пользователя"
+        },
+        {
+          "action": "Выбрать в фильтре статус «Отменён»",
+          "expected_result": "В списке нет ни одной записи; заказы с другими статусами не отображаются"
+        }
+      ]
+    },
+    {
+      "local_id": "TC-8",
+      "suite": "SUITE-2",
+      "title": "Подписка на рассылку: включена по умолчанию",
+      "type": "positive",
+      "technique": "классы эквивалентности (значение по умолчанию)",
+      "priority": "medium",
+      "severity": "major",
+      "qase_type": "functional",
+      "tags": [
+        "REQ-004",
+        "default-value",
+        "positive"
+      ],
+      "automation": "manual",
+      "description": "Проверяет REQ-004: значение подписки по умолчанию.",
+      "preconditions": "Пользователь авторизован. Состояние подписки пользователя не изменялось (значение по умолчанию).",
+      "steps": [
+        {
+          "action": "Открыть личный кабинет и найти переключатель «Получать рассылку»",
+          "expected_result": "Переключатель «Получать рассылку» находится во включённом состоянии"
+        }
+      ]
+    },
+    {
+      "local_id": "TC-9",
+      "suite": "SUITE-2",
+      "title": "Подписка на рассылку: отключение с сообщением и сохранением состояния",
+      "type": "positive",
+      "technique": "переходы состояний",
+      "priority": "high",
+      "severity": "critical",
+      "qase_type": "functional",
+      "tags": [
+        "REQ-004",
+        "toggle",
+        "positive"
+      ],
+      "automation": "manual",
+      "description": "Проверяет REQ-004: отключение подписки, сообщение и немедленное сохранение.",
+      "preconditions": "Пользователь авторизован. Подписка на рассылку включена.",
+      "steps": [
+        {
+          "action": "Перевести переключатель «Получать рассылку» в выключенное состояние",
+          "expected_result": "Отображается сообщение «Вы отписались от рассылки»"
+        },
+        {
+          "action": "Перезагрузить личный кабинет без повторного изменения переключателя",
+          "expected_result": "Переключатель «Получать рассылку» остаётся выключенным — состояние сохранено"
+        }
+      ]
+    },
+    {
+      "local_id": "TC-10",
+      "suite": "SUITE-2",
+      "title": "Подписка на рассылку: включение с сообщением и сохранением состояния",
+      "type": "positive",
+      "technique": "переходы состояний",
+      "priority": "high",
+      "severity": "critical",
+      "qase_type": "functional",
+      "tags": [
+        "REQ-004",
+        "toggle",
+        "positive"
+      ],
+      "automation": "manual",
+      "description": "Проверяет REQ-004: включение подписки, сообщение и немедленное сохранение.",
+      "preconditions": "Пользователь авторизован. Подписка на рассылку отключена.",
+      "steps": [
+        {
+          "action": "Перевести переключатель «Получать рассылку» во включённое состояние",
+          "expected_result": "Отображается сообщение «Вы подписаны на рассылку»"
+        },
+        {
+          "action": "Перезагрузить личный кабинет без повторного изменения переключателя",
+          "expected_result": "Переключатель «Получать рассылку» остаётся включённым — состояние сохранено"
+        }
+      ]
+    },
+    {
+      "local_id": "TC-11",
+      "suite": "SUITE-3",
+      "title": "Смена пароля: успешная смена сохраняет сессию пользователя",
+      "type": "positive",
+      "technique": "классы эквивалентности (валидные данные)",
+      "priority": "high",
+      "severity": "critical",
+      "qase_type": "security",
+      "tags": [
+        "REQ-005",
+        "password-change",
+        "positive"
+      ],
+      "automation": "manual",
+      "description": "Проверяет REQ-005: успешная смена пароля и сохранение сессии. Текущий пароль берётся из конфигурации тестового стенда (в требовании не хранится).",
+      "preconditions": "Пользователь авторизован. Текущий пароль тестового пользователя известен из конфигурации стенда.",
+      "steps": [
+        {
+          "action": "Открыть раздел «Безопасность»",
+          "expected_result": "Доступна форма смены пароля с полями текущего пароля и нового пароля (двукратный ввод)"
+        },
+        {
+          "action": "Ввести текущий пароль и валидный новый пароль дважды (тестовые данные: новый пароль 8 символов, содержит заглавную букву и цифру)",
+          "expected_result": "Пароль изменён, ошибок нет"
+        },
+        {
+          "action": "Проверить состояние сессии пользователя",
+          "expected_result": "Пользователь остаётся в системе, сессия не сбрасывается, перехода на страницу входа нет"
+        }
+      ]
+    },
+    {
+      "local_id": "TC-12",
+      "suite": "SUITE-3",
+      "title": "Смена пароля: неверный текущий пароль",
+      "type": "negative",
+      "technique": "классы эквивалентности (невалидные данные)",
+      "priority": "high",
+      "severity": "critical",
+      "qase_type": "security",
+      "tags": [
+        "REQ-005",
+        "password-change",
+        "negative"
+      ],
+      "automation": "manual",
+      "description": "Проверяет REQ-005: ошибка при неверном текущем пароле.",
+      "preconditions": "Пользователь авторизован.",
+      "steps": [
+        {
+          "action": "Открыть раздел «Безопасность» и ввести неверный текущий пароль, валидный новый пароль дважды",
+          "expected_result": "Отображается ошибка «Неверный текущий пароль»"
+        },
+        {
+          "action": "Проверить состояние пароля пользователя",
+          "expected_result": "Пароль не изменён"
+        }
+      ]
+    },
+    {
+      "local_id": "TC-13",
+      "suite": "SUITE-3",
+      "title": "Смена пароля: новый пароль 7 символов (ниже минимальной длины)",
+      "type": "boundary",
+      "technique": "анализ граничных значений (8 символов минимум, 7 = граница минус 1)",
+      "priority": "high",
+      "severity": "major",
+      "qase_type": "security",
+      "tags": [
+        "REQ-005",
+        "password-policy",
+        "boundary"
+      ],
+      "automation": "manual",
+      "description": "Проверяет REQ-005: нижняя граница длины пароля — 7 символов недопустимы.",
+      "preconditions": "Пользователь авторизован.",
+      "steps": [
+        {
+          "action": "В разделе «Безопасность» ввести текущий пароль и новый пароль из 7 символов с заглавной буквой и цифрой (тестовые данные: «Abcdeg1») дважды",
+          "expected_result": "Смена пароля не выполняется, пароль остаётся прежним"
+        }
+      ]
+    },
+    {
+      "local_id": "TC-14",
+      "suite": "SUITE-3",
+      "title": "Смена пароля: новый пароль 8 символов (минимальная длина)",
+      "type": "boundary",
+      "technique": "анализ граничных значений (8 символов минимум)",
+      "priority": "high",
+      "severity": "major",
+      "qase_type": "security",
+      "tags": [
+        "REQ-005",
+        "password-policy",
+        "boundary"
+      ],
+      "automation": "manual",
+      "description": "Проверяет REQ-005: нижняя граница длины пароля — 8 символов допустимы при наличии заглавной буквы и цифры.",
+      "preconditions": "Пользователь авторизован.",
+      "steps": [
+        {
+          "action": "В разделе «Безопасность» ввести текущий пароль и новый пароль из 8 символов с заглавной буквой и цифрой (тестовые данные: «Abcdefg1») дважды",
+          "expected_result": "Пароль успешно изменён, ошибок нет"
+        }
+      ]
+    },
+    {
+      "local_id": "TC-15",
+      "suite": "SUITE-3",
+      "title": "Смена пароля: новый пароль без заглавной буквы",
+      "type": "negative",
+      "technique": "классы эквивалентности (невалидные данные)",
+      "priority": "high",
+      "severity": "major",
+      "qase_type": "security",
+      "tags": [
+        "REQ-005",
+        "password-policy",
+        "negative"
+      ],
+      "automation": "manual",
+      "description": "Проверяет REQ-005: обязательное наличие заглавной буквы в новом пароле.",
+      "preconditions": "Пользователь авторизован.",
+      "steps": [
+        {
+          "action": "В разделе «Безопасность» ввести текущий пароль и новый пароль из 8 символов без заглавной буквы, с цифрой (тестовые данные: «abcdefg1») дважды",
+          "expected_result": "Смена пароля не выполняется, пароль остаётся прежним"
+        }
+      ]
+    },
+    {
+      "local_id": "TC-16",
+      "suite": "SUITE-3",
+      "title": "Смена пароля: новый пароль без цифры",
+      "type": "negative",
+      "technique": "классы эквивалентности (невалидные данные)",
+      "priority": "high",
+      "severity": "major",
+      "qase_type": "security",
+      "tags": [
+        "REQ-005",
+        "password-policy",
+        "negative"
+      ],
+      "automation": "manual",
+      "description": "Проверяет REQ-005: обязательное наличие цифры в новом пароле.",
+      "preconditions": "Пользователь авторизован.",
+      "steps": [
+        {
+          "action": "В разделе «Безопасность» ввести текущий пароль и новый пароль из 8 символов с заглавной буквой, без цифры (тестовые данные: «Abcdefgh») дважды",
+          "expected_result": "Смена пароля не выполняется, пароль остаётся прежним"
+        }
+      ]
+    },
+    {
+      "local_id": "TC-17",
+      "suite": "SUITE-3",
+      "title": "Смена пароля: повтор нового пароля не совпадает",
+      "type": "negative",
+      "technique": "классы эквивалентности (невалидные данные)",
+      "priority": "medium",
+      "severity": "major",
+      "qase_type": "security",
+      "tags": [
+        "REQ-005",
+        "password-confirmation",
+        "negative"
+      ],
+      "automation": "manual",
+      "description": "Проверяет REQ-005: двукратный ввод нового пароля требует совпадения.",
+      "preconditions": "Пользователь авторизован.",
+      "steps": [
+        {
+          "action": "В разделе «Безопасность» ввести текущий пароль, новый пароль «Abcdefg1» и повтор «Abcdefg2»",
+          "expected_result": "Смена пароля не выполняется, пароль остаётся прежним"
+        }
+      ]
+    },
+    {
+      "local_id": "TC-18",
+      "suite": "SUITE-4",
+      "title": "Блокировка входа: 4 неудачные попытки подряд не блокируют аккаунт",
+      "type": "boundary",
+      "technique": "анализ граничных значений (5 попыток, 4 = граница минус 1)",
+      "priority": "high",
+      "severity": "critical",
+      "qase_type": "security",
+      "tags": [
+        "REQ-009",
+        "login-attempts",
+        "boundary"
+      ],
+      "automation": "manual",
+      "description": "Проверяет REQ-009: до 5 неудачных попыток блокировка не наступает.",
+      "preconditions": "Аккаунт тестового пользователя не заблокирован, счётчик неудачных попыток равен 0.",
+      "steps": [
+        {
+          "action": "Выполнить 4 попытки входа с неверным паролем подряд",
+          "expected_result": "После 4-й попытки сообщения о блокировке нет"
+        },
+        {
+          "action": "Выполнить вход с корректным паролем",
+          "expected_result": "Вход выполнен, аккаунт не заблокирован"
+        }
+      ]
+    },
+    {
+      "local_id": "TC-19",
+      "suite": "SUITE-4",
+      "title": "Блокировка входа: 5-я неудачная попытка блокирует аккаунт на 15 минут",
+      "type": "boundary",
+      "technique": "анализ граничных значений (5 попыток) + переходы состояний",
+      "priority": "high",
+      "severity": "critical",
+      "qase_type": "security",
+      "tags": [
+        "REQ-009",
+        "login-attempts",
+        "boundary"
+      ],
+      "automation": "manual",
+      "description": "Проверяет REQ-009: блокировка на 15 минут после 5 неудачных попыток и текст сообщения.",
+      "preconditions": "Аккаунт тестового пользователя не заблокирован, счётчик неудачных попыток равен 0.",
+      "steps": [
+        {
+          "action": "Выполнить 5 попыток входа с неверным паролем подряд",
+          "expected_result": "После 5-й попытки отображается сообщение «Аккаунт временно заблокирован. Попробуйте через 15 минут»"
+        },
+        {
+          "action": "Попробовать войти с корректным паролем сразу после блокировки",
+          "expected_result": "Вход не выполняется, аккаунт остаётся заблокированным"
+        }
+      ]
+    },
+    {
+      "local_id": "TC-20",
+      "suite": "SUITE-4",
+      "title": "Блокировка входа: счётчик неудачных попыток сбрасывается после успешного входа",
+      "type": "positive",
+      "technique": "переходы состояний",
+      "priority": "high",
+      "severity": "major",
+      "qase_type": "security",
+      "tags": [
+        "REQ-009",
+        "login-attempts",
+        "state-machine",
+        "positive"
+      ],
+      "automation": "manual",
+      "description": "Проверяет REQ-009: сброс счётчика неудачных попыток после успешного входа.",
+      "preconditions": "Аккаунт тестового пользователя не заблокирован, счётчик неудачных попыток равен 0.",
+      "steps": [
+        {
+          "action": "Выполнить 3 неудачные попытки входа подряд",
+          "expected_result": "Блокировки нет"
+        },
+        {
+          "action": "Выполнить вход с корректным паролем",
+          "expected_result": "Вход выполнен успешно"
+        },
+        {
+          "action": "Выполнить выход и затем 4 неудачные попытки входа подряд",
+          "expected_result": "Блокировки нет — счётчик начат заново после успешного входа"
+        }
+      ]
+    },
+    {
+      "local_id": "TC-21",
+      "suite": "SUITE-4",
+      "title": "Блокировка входа: снятие блокировки через 15 минут",
+      "type": "boundary",
+      "technique": "анализ граничных значений (15 минут)",
+      "priority": "high",
+      "severity": "critical",
+      "qase_type": "security",
+      "tags": [
+        "REQ-009",
+        "login-attempts",
+        "boundary"
+      ],
+      "automation": "manual",
+      "description": "Проверяет REQ-009: длительность блокировки 15 минут.",
+      "preconditions": "Аккаунт тестового пользователя заблокирован после 5 неудачных попыток входа.",
+      "steps": [
+        {
+          "action": "Попробовать войти с корректным паролем до истечения 15 минут блокировки",
+          "expected_result": "Вход не выполняется, аккаунт заблокирован"
+        },
+        {
+          "action": "По истечении 15 минут с момента блокировки войти с корректным паролем",
+          "expected_result": "Вход выполнен успешно"
+        }
+      ]
+    },
+    {
+      "local_id": "TC-22",
+      "suite": "SUITE-5",
+      "title": "Уведомление о статусе заказа: письмо в течение 5 минут с составом",
+      "type": "positive",
+      "technique": "классы эквивалентности (подтверждённый email)",
+      "priority": "high",
+      "severity": "critical",
+      "qase_type": "integration",
+      "tags": [
+        "REQ-007",
+        "email",
+        "positive"
+      ],
+      "automation": "manual",
+      "description": "Проверяет REQ-007: отправка уведомления при изменении статуса заказа и состав письма.",
+      "preconditions": "Пользователь авторизован. Email пользователя подтверждён. У пользователя есть заказ, например в статусе «Новый».",
+      "steps": [
+        {
+          "action": "Зафиксировать время и изменить статус заказа на «В обработке»",
+          "expected_result": "Изменение статуса сохранено"
+        },
+        {
+          "action": "Проверить email пользователя",
+          "expected_result": "Письмо получено не позднее 5 минут после изменения статуса"
+        },
+        {
+          "action": "Проверить содержимое письма",
+          "expected_result": "Письмо содержит номер заказа, старый статус «Новый» и новый статус «В обработке»"
+        }
+      ]
+    },
+    {
+      "local_id": "TC-23",
+      "suite": "SUITE-5",
+      "title": "Уведомление о статусе заказа: email не подтверждён — письма нет, баннер в ЛК",
+      "type": "negative",
+      "technique": "классы эквивалентности (неподтверждённый email)",
+      "priority": "high",
+      "severity": "critical",
+      "qase_type": "integration",
+      "tags": [
+        "REQ-007",
+        "email-unconfirmed",
+        "negative"
+      ],
+      "automation": "manual",
+      "description": "Проверяет REQ-007: поведение при неподтверждённом email.",
+      "preconditions": "Пользователь авторизован. Email пользователя не подтверждён. У пользователя есть заказ.",
+      "steps": [
+        {
+          "action": "Изменить статус заказа",
+          "expected_result": "Изменение статуса сохранено"
+        },
+        {
+          "action": "Проверить email пользователя в течение 5 минут",
+          "expected_result": "Письмо-уведомление не отправлено"
+        },
+        {
+          "action": "Открыть личный кабинет",
+          "expected_result": "Отображается баннер «Подтвердите email»"
+        }
+      ]
+    }
+  ],
+  "coverage_matrix": {
+    "REQ-001": [
+      "TC-1",
+      "TC-2",
+      "TC-3"
+    ],
+    "REQ-002": [
+      "TC-4",
+      "TC-5",
+      "TC-6",
+      "TC-7"
+    ],
+    "REQ-004": [
+      "TC-8",
+      "TC-9",
+      "TC-10"
+    ],
+    "REQ-005": [
+      "TC-11",
+      "TC-12",
+      "TC-13",
+      "TC-14",
+      "TC-15",
+      "TC-16",
+      "TC-17"
+    ],
+    "REQ-007": [
+      "TC-22",
+      "TC-23"
+    ],
+    "REQ-009": [
+      "TC-18",
+      "TC-19",
+      "TC-20",
+      "TC-21"
+    ]
+  },
+  "not_covered": [
+    {
+      "req": "REQ-003",
+      "status": "conflict",
+      "reason": "PRB-001: противоречие в количестве цифр телефона (10 или 11 после +7), границы не определены. Вопрос V-001."
+    },
+    {
+      "req": "REQ-006",
+      "status": "incomplete",
+      "reason": "PRB-004: нет измеримого критерия скорости и методики измерения. Вопрос V-004."
+    },
+    {
+      "req": "REQ-008",
+      "status": "conflict",
+      "reason": "PRB-002: противоречие по условиям доступа к экспорту с REQ-010. Вопрос V-002."
+    },
+    {
+      "req": "REQ-010",
+      "status": "conflict",
+      "reason": "PRB-002: вторая сторона конфликта по доступу к экспорту. Вопрос V-002."
+    },
+    {
+      "req": "REQ-011",
+      "status": "ambiguous",
+      "reason": "PRB-003: «удобный формат» суммы без правил форматирования. Вопрос V-003."
+    }
+  ],
+  "self_refine": {
+    "iterations": 2,
+    "iteration_1_findings": [
+      "REQ-005 покрыт только позитивом и негативом без границы 8 символов — добавлены TC-13 (7) и TC-14 (8).",
+      "REQ-009 не проверял сброс счётчика и длительность блокировки — добавлены TC-20 и TC-21.",
+      "REQ-001 не проверял пустое состояние — добавлен TC-3."
+    ],
+    "iteration_2_findings": [
+      "TC-11 и TC-14 оба про успешную смену пароля, но проверяют разные идеи: TC-11 — сохранение сессии, TC-14 — границу длины 8; дубликатом не считаются.",
+      "Ожидаемый текст ошибки для невалидного нового пароля в требованиях не задан, поэтому кейсы TC-13/15/16 проверяют факт отказа смены (пароль не изменён), а не текст сообщения.",
+      "Все ожидаемые результаты опираются на цитаты REQ; значений вне источника нет."
+    ],
+    "passed": true
+  },
+  "statistics": {
+    "suites": 5,
+    "cases": 23,
+    "by_type": {
+      "positive": 11,
+      "negative": 6,
+      "boundary": 6
+    },
+    "by_priority": {
+      "high": 18,
+      "medium": 5,
+      "low": 0
+    }
+  },
+  "quality_gate_3": {
+    "every_ready_functional_req_covered": true,
+    "positive_and_negative_present": true,
+    "boundaries_for_numeric_conditions": true,
+    "all_fields_filled": true,
+    "duplicates": 0,
+    "passed": true
+  },
+  "rerun_of": "run-20261213T144905Z-589825",
+  "creation_results": {
+    "created_at": "2026-12-13",
+    "created_suites": 0,
+    "created_cases": 0,
+    "duplicates_skipped_suites": 5,
+    "duplicates_skipped_cases": 23,
+    "suites": [
+      {
+        "local_id": "SUITE-1",
+        "qase_id": 1
+      },
+      {
+        "local_id": "SUITE-2",
+        "qase_id": 2
+      },
+      {
+        "local_id": "SUITE-3",
+        "qase_id": 3
+      },
+      {
+        "local_id": "SUITE-4",
+        "qase_id": 4
+      },
+      {
+        "local_id": "SUITE-5",
+        "qase_id": 5
+      }
+    ],
+    "cases": {
+      "TC-1": {
+        "qase_id": 1,
+        "suite_qase_id": 1,
+        "action": "skipped_duplicate"
+      },
+      "TC-2": {
+        "qase_id": 2,
+        "suite_qase_id": 1,
+        "action": "skipped_duplicate"
+      },
+      "TC-3": {
+        "qase_id": 3,
+        "suite_qase_id": 1,
+        "action": "skipped_duplicate"
+      },
+      "TC-4": {
+        "qase_id": 4,
+        "suite_qase_id": 1,
+        "action": "skipped_duplicate"
+      },
+      "TC-5": {
+        "qase_id": 5,
+        "suite_qase_id": 1,
+        "action": "skipped_duplicate"
+      },
+      "TC-6": {
+        "qase_id": 6,
+        "suite_qase_id": 1,
+        "action": "skipped_duplicate"
+      },
+      "TC-7": {
+        "qase_id": 7,
+        "suite_qase_id": 1,
+        "action": "skipped_duplicate"
+      },
+      "TC-8": {
+        "qase_id": 8,
+        "suite_qase_id": 2,
+        "action": "skipped_duplicate"
+      },
+      "TC-9": {
+        "qase_id": 9,
+        "suite_qase_id": 2,
+        "action": "skipped_duplicate"
+      },
+      "TC-10": {
+        "qase_id": 10,
+        "suite_qase_id": 2,
+        "action": "skipped_duplicate"
+      },
+      "TC-11": {
+        "qase_id": 11,
+        "suite_qase_id": 3,
+        "action": "skipped_duplicate"
+      },
+      "TC-12": {
+        "qase_id": 12,
+        "suite_qase_id": 3,
+        "action": "skipped_duplicate"
+      },
+      "TC-13": {
+        "qase_id": 13,
+        "suite_qase_id": 3,
+        "action": "skipped_duplicate"
+      },
+      "TC-14": {
+        "qase_id": 14,
+        "suite_qase_id": 3,
+        "action": "skipped_duplicate"
+      },
+      "TC-15": {
+        "qase_id": 15,
+        "suite_qase_id": 3,
+        "action": "skipped_duplicate"
+      },
+      "TC-16": {
+        "qase_id": 16,
+        "suite_qase_id": 3,
+        "action": "skipped_duplicate"
+      },
+      "TC-17": {
+        "qase_id": 17,
+        "suite_qase_id": 3,
+        "action": "skipped_duplicate"
+      },
+      "TC-18": {
+        "qase_id": 18,
+        "suite_qase_id": 4,
+        "action": "skipped_duplicate"
+      },
+      "TC-19": {
+        "qase_id": 19,
+        "suite_qase_id": 4,
+        "action": "skipped_duplicate"
+      },
+      "TC-20": {
+        "qase_id": 20,
+        "suite_qase_id": 4,
+        "action": "skipped_duplicate"
+      },
+      "TC-21": {
+        "qase_id": 21,
+        "suite_qase_id": 4,
+        "action": "skipped_duplicate"
+      },
+      "TC-22": {
+        "qase_id": 22,
+        "suite_qase_id": 5,
+        "action": "skipped_duplicate"
+      },
+      "TC-23": {
+        "qase_id": 23,
+        "suite_qase_id": 5,
+        "action": "skipped_duplicate"
+      }
+    },
+    "note": "Повторное создание не выполнялось (Idempotency): совпадение title с существующими сьютами и кейсами"
+  }
+}

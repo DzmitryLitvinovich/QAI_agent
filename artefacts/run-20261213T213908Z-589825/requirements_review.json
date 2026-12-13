@@ -1,0 +1,490 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-20261213T213908Z-589825",
+  "source_ref": "confluence:589825@v2",
+  "source_url": "https://dmitrylitvinovich.atlassian.net/wiki/pages/589825",
+  "page_id": 589825,
+  "source_version": 2,
+  "snapshot_token": "v:2",
+  "document_status": "Draft",
+  "reviewed_at": "2026-12-13T21:41:00Z",
+  "reviewed_input": "artefacts/run-20261213T213908Z-589825/requirements.md",
+  "source_copy": null,
+  "status_terminology": {
+    "per_requirement": ["ready", "ambiguous", "conflict", "incomplete", "duplicate", "not_testable"],
+    "blocked": "aggregate of all non-ready statuses"
+  },
+  "summary": {
+    "counts": {
+      "total": 16,
+      "ready": 10,
+      "blocked": 6,
+      "ambiguous": 2,
+      "conflict": 3,
+      "incomplete": 1,
+      "duplicate": 0,
+      "not_testable": 0
+    },
+    "ready_req_ids": [
+      "REQ-002",
+      "REQ-004",
+      "REQ-005",
+      "REQ-007",
+      "REQ-009",
+      "REQ-011",
+      "REQ-013",
+      "REQ-014",
+      "REQ-015",
+      "REQ-016"
+    ],
+    "blocked_req_ids": [
+      "REQ-001",
+      "REQ-003",
+      "REQ-006",
+      "REQ-008",
+      "REQ-010",
+      "REQ-012"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "title": "Просмотр списка заказов",
+      "type": "functional",
+      "status": "ambiguous",
+      "source_ref": "confluence:589825@v2#REQ-001",
+      "clarification_ref": "confluence:589825@v2#REQ-001.1",
+      "issues": ["ISS-001"],
+      "rationale": "REQ-001.1 делегирует выбор между постраничной навигацией и бесконечным скроллом разработке; ожидаемое UI-поведение на границе 20 записей не определено."
+    },
+    {
+      "id": "REQ-002",
+      "title": "Фильтрация заказов по статусу",
+      "type": "functional",
+      "status": "ready",
+      "source_ref": "confluence:589825@v2#REQ-002",
+      "clarification_ref": "confluence:589825@v2#REQ-002.1",
+      "issues": [],
+      "rationale": "Статусы, мультивыбор, сброс фильтров, динамическое применение, сохранение в сессии и пустое состояние заданы."
+    },
+    {
+      "id": "REQ-003",
+      "title": "Редактирование профиля: имя и телефон",
+      "type": "functional",
+      "status": "conflict",
+      "source_ref": "confluence:589825@v2#REQ-003",
+      "clarification_ref": "confluence:589825@v2#REQ-003.1",
+      "issues": ["ISS-002", "ISS-003"],
+      "rationale": "Внутреннее противоречие по числу цифр телефона: текстовая норма «11 цифр после +7» против записи формата «+7XXXXXXXXXX» и маски `+7 (XXX) XXX-XX-XX` с 10 цифрами. Дополнительно не заданы тексты ошибок валидации имени и телефона."
+    },
+    {
+      "id": "REQ-004",
+      "title": "Управление подпиской на рассылку",
+      "type": "functional",
+      "status": "ready",
+      "source_ref": "confluence:589825@v2#REQ-004",
+      "clarification_ref": "confluence:589825@v2#REQ-004.1",
+      "issues": [],
+      "rationale": "Два состояния переключателя, немедленное сохранение, сообщения, откат при ошибке и toast через 5 секунд заданы."
+    },
+    {
+      "id": "REQ-005",
+      "title": "Смена пароля",
+      "type": "functional",
+      "status": "ready",
+      "source_ref": "confluence:589825@v2#REQ-005",
+      "clarification_ref": "confluence:589825@v2#REQ-005.1",
+      "issues": [],
+      "rationale": "Требования к паролю, совпадение полей, отличие от текущего, сообщения и маскирование ввода заданы. Наличие секрета в источнике — риск RISK-SECRET-1, а не дефект требования."
+    },
+    {
+      "id": "REQ-006",
+      "title": "Скорость загрузки списка заказов",
+      "type": "non-functional (performance)",
+      "status": "ambiguous",
+      "source_ref": "confluence:589825@v2#REQ-006",
+      "clarification_ref": "confluence:589825@v2#REQ-006.1",
+      "issues": ["ISS-004"],
+      "rationale": "REQ-006.1 даёт измеримые пороги (p95 загрузки 20 записей ≤ 1,5 с при 100 RPS; отклик API ≤ 500 мс p95), но сам помечен «подлежит пересмотру после согласования с PO» — финальность критерия не подтверждена."
+    },
+    {
+      "id": "REQ-007",
+      "title": "Уведомление об изменении статуса заказа",
+      "type": "functional (email integration)",
+      "status": "ready",
+      "source_ref": "confluence:589825@v2#REQ-007",
+      "clarification_ref": "confluence:589825@v2#REQ-007.1",
+      "issues": [],
+      "rationale": "Условие отправки (только при смене статуса), содержание, SLA 5 минут, до 3 повторов с интервалом 1 минута и баннер неподтверждённого email заданы."
+    },
+    {
+      "id": "REQ-008",
+      "title": "Экспорт списка заказов в CSV",
+      "type": "functional",
+      "status": "conflict",
+      "source_ref": "confluence:589825@v2#REQ-008",
+      "clarification_ref": "confluence:589825@v2#REQ-008.1",
+      "issues": ["ISS-005"],
+      "rationale": "Конфликт с REQ-010 по условию доступа к экспорту; решения PO в источнике нет (6.5 содержит только рекомендацию принять REQ-008)."
+    },
+    {
+      "id": "REQ-009",
+      "title": "Ограничение количества попыток входа",
+      "type": "functional (security)",
+      "status": "ready",
+      "source_ref": "confluence:589825@v2#REQ-009",
+      "clarification_ref": "confluence:589825@v2#REQ-009.1",
+      "issues": [],
+      "rationale": "Порог 5 попыток, блокировка 15 минут, сброс счётчика, сообщение, привязка к учётной записи и обратный отсчёт заданы."
+    },
+    {
+      "id": "REQ-010",
+      "title": "Доступ к экспорту заказов",
+      "type": "functional",
+      "status": "conflict",
+      "source_ref": "confluence:589825@v2#REQ-010",
+      "clarification_ref": null,
+      "issues": ["ISS-006"],
+      "rationale": "Конфликт с REQ-008 по условию доступа к экспорту; приоритет в источнике не задан."
+    },
+    {
+      "id": "REQ-011",
+      "title": "Отображение суммы заказа",
+      "type": "functional (UI/data format)",
+      "status": "ready",
+      "source_ref": "confluence:589825@v2#REQ-011",
+      "clarification_ref": "confluence:589825@v2#REQ-011.1",
+      "issues": [],
+      "rationale": "REQ-011.1 закрывает неоднозначность: валюта RUB, «₽» после значения, неразрывный пробел как разделитель тысяч, 2 знака после запятой, пример и единый формат во всех разделах ЛК."
+    },
+    {
+      "id": "REQ-012",
+      "title": "Подтверждение email",
+      "type": "functional",
+      "status": "incomplete",
+      "source_ref": "confluence:589825@v2#REQ-012",
+      "clarification_ref": null,
+      "issues": ["ISS-007", "ISS-008"],
+      "rationale": "Не задано поведение при истёкшей ссылке (24 ч) и обратная связь при ограничении повторной отправки (1 раз в 5 минут)."
+    },
+    {
+      "id": "REQ-013",
+      "title": "Карточка заказа",
+      "type": "functional",
+      "status": "ready",
+      "source_ref": "confluence:589825@v2#REQ-013",
+      "clarification_ref": "confluence:589825@v2#REQ-001.1",
+      "issues": [],
+      "rationale": "Состав карточки, доступ только к заказам текущего пользователя, ошибка 403 и сообщение «Заказ не найден» заданы."
+    },
+    {
+      "id": "REQ-014",
+      "title": "Выход из аккаунта",
+      "type": "functional",
+      "status": "ready",
+      "source_ref": "confluence:589825@v2#REQ-014",
+      "clarification_ref": null,
+      "issues": [],
+      "rationale": "Кнопка «Выйти» в шапке профиля, переход на страницу авторизации и инвалидация сессионных данных заданы."
+    },
+    {
+      "id": "REQ-015",
+      "title": "Защита персональных данных",
+      "type": "non-functional (security)",
+      "status": "ready",
+      "source_ref": "confluence:589825@v2#REQ-015",
+      "clarification_ref": null,
+      "issues": [],
+      "rationale": "Изоляция данных по владельцу, HTTPS, хеширование паролей и запрет паролей в логах заданы. Неконкретность алгоритма — риск RISK-PWD-ALGO-1, не блокирует."
+    },
+    {
+      "id": "REQ-016",
+      "title": "Обработка ошибок и пустых состояний",
+      "type": "functional (error handling)",
+      "status": "ready",
+      "source_ref": "confluence:589825@v2#REQ-016",
+      "clarification_ref": null,
+      "issues": [],
+      "rationale": "Сообщение и кнопка «Повторить» при недоступности сервиса; ошибки валидации под соответствующим полем без блокировки остальных полей заданы."
+    }
+  ],
+  "issues": [
+    {
+      "id": "ISS-001",
+      "req_id": "REQ-001",
+      "type": "ambiguous",
+      "severity": "major",
+      "description": "REQ-001.1 оставляет выбор между постраничной навигацией и бесконечным скроллом «на усмотрение команды разработки»; однозначное ожидаемое UI-поведение на границе 20 записей отсутствует, спецификация UI в источнике не приведена.",
+      "question": "Какой механизм вывода списка должен быть в MVP — постраничная навигация или подгрузка при скролле — и каково ожидаемое поведение на границе 20 записей?",
+      "source_ref": "confluence:589825@v2#REQ-001.1"
+    },
+    {
+      "id": "ISS-002",
+      "req_id": "REQ-003",
+      "type": "conflict",
+      "severity": "major",
+      "description": "REQ-003 задаёт формат «+7XXXXXXXXXX (11 цифр после +7)», а запись формата и маска REQ-003.1 `+7 (XXX) XXX-XX-XX` содержат 10 цифр после +7. Внутреннее противоречие требования.",
+      "question": "Сколько цифр должно быть в номере телефона после +7 — 10 (как в маске) или 11 (как в тексте «11 цифр после +7»), и какое правило валидации применять?",
+      "source_ref": "confluence:589825@v2#REQ-003"
+    },
+    {
+      "id": "ISS-003",
+      "req_id": "REQ-003",
+      "type": "incomplete",
+      "severity": "minor",
+      "description": "Точные тексты ошибок валидации полей «Имя» и «Телефон» не заданы; в источнике есть только факт отображения ошибки под соответствующим полем.",
+      "question": "Какие точные тексты ошибок должны отображаться под полями «Имя» и «Телефон» при невалидных значениях?",
+      "source_ref": "confluence:589825@v2#REQ-003.1"
+    },
+    {
+      "id": "ISS-004",
+      "req_id": "REQ-006",
+      "type": "ambiguous",
+      "severity": "major",
+      "description": "REQ-006.1 содержит измеримые пороги, но сам помечен «подлежит пересмотру после согласования с PO», поэтому критерий не является финальным и не подтверждён владельцем.",
+      "question": "Подтверждает ли PO финальность критериев REQ-006.1 (p95 загрузки 20 записей ≤ 1,5 с при нагрузке до 100 RPS; отклик API ≤ 500 мс p95) или они будут изменены?",
+      "source_ref": "confluence:589825@v2#REQ-006.1"
+    },
+    {
+      "id": "ISS-005",
+      "req_id": "REQ-008",
+      "type": "conflict",
+      "severity": "blocker",
+      "description": "REQ-008 ограничивает экспорт пользователями с подтверждённым email, что противоречит REQ-010 («доступен всем авторизованным пользователям без ограничений»). Решения PO нет; раздел 6.5 содержит только рекомендацию.",
+      "question": "Какое условие доступа к экспорту приоритетно — только подтверждённый email (REQ-008) или все авторизованные пользователи (REQ-010)? Требуется зафиксированное решение PO.",
+      "source_ref": "confluence:589825@v2#REQ-008"
+    },
+    {
+      "id": "ISS-006",
+      "req_id": "REQ-010",
+      "type": "conflict",
+      "severity": "blocker",
+      "description": "REQ-010 разрешает экспорт всем авторизованным пользователям без ограничений, что противоречит REQ-008. Приоритет в источнике не задан.",
+      "question": "Приводится ли REQ-010 в соответствие с REQ-008, и в какой формулировке, либо REQ-010 отменяется?",
+      "source_ref": "confluence:589825@v2#REQ-010"
+    },
+    {
+      "id": "ISS-007",
+      "req_id": "REQ-012",
+      "type": "incomplete",
+      "severity": "major",
+      "description": "Не задано поведение при переходе по ссылке подтверждения email после истечения 24 часов: не определены сообщение, изменение статуса email и доступность повторной отправки.",
+      "question": "Что должно происходить при переходе по ссылке подтверждения email после истечения 24 часов: какое сообщение, меняется ли статус email и доступна ли повторная отправка?",
+      "source_ref": "confluence:589825@v2#REQ-012"
+    },
+    {
+      "id": "ISS-008",
+      "req_id": "REQ-012",
+      "type": "ambiguous",
+      "severity": "minor",
+      "description": "Ограничение «повторная отправка письма не чаще 1 раза в 5 минут» задано без описания обратной связи (неактивная кнопка/таймер или сообщение об ошибке).",
+      "question": "Как отображается ограничение «повторная отправка не чаще 1 раза в 5 минут»: неактивная кнопка с таймером или сообщение об ошибке?",
+      "source_ref": "confluence:589825@v2#REQ-012"
+    }
+  ],
+  "risks": [
+    {
+      "id": "RISK-SECRET-1",
+      "category": "security",
+      "severity": "high",
+      "req_ids": ["REQ-005"],
+      "description": "В источнике присутствует тестовый пароль в открытом виде (REQ-005 / раздел 6.5). Значение в артефакты и в настоящий отчёт не перенесено, в копии источника заменено на [REDACTED-SECRET]; зафиксирован только факт наличия секрета.",
+      "impact": "Утечка секрета, нарушение security-политики, риск для тестового стенда.",
+      "recommendation": "Вынести значение в secret manager / переменные окружения, ротировать, исключить из артефактов и логов.",
+      "source_ref": "confluence:589825@v2#REQ-005"
+    },
+    {
+      "id": "RISK-CONFLICT-EXPORT-1",
+      "category": "requirements_conflict",
+      "severity": "high",
+      "req_ids": ["REQ-008", "REQ-010"],
+      "description": "Нерешённый конфликт условий доступа к экспорту заказов.",
+      "impact": "Неверный контроль доступа: утечка экспорта для неподтверждённых email либо блокировка легитимных пользователей.",
+      "recommendation": "Решение PO по ISS-005/ISS-006 до проектирования задач и тестов.",
+      "source_ref": "confluence:589825@v2#6.5"
+    },
+    {
+      "id": "RISK-DRAFT-1",
+      "category": "process",
+      "severity": "medium",
+      "req_ids": ["REQ-001", "REQ-002", "REQ-003", "REQ-004", "REQ-005", "REQ-006", "REQ-007", "REQ-008", "REQ-009", "REQ-010", "REQ-011", "REQ-012", "REQ-013", "REQ-014", "REQ-015", "REQ-016"],
+      "description": "Документ источника находится в статусе Draft.",
+      "impact": "Требования могут измениться после ревью, что приведёт к переработке артефактов.",
+      "recommendation": "Не начинать write-операции без sign-off; при изменении источника создавать новый run_id.",
+      "source_ref": "confluence:589825@v2#header"
+    },
+    {
+      "id": "RISK-PERF-1",
+      "category": "requirements_quality",
+      "severity": "medium",
+      "req_ids": ["REQ-006"],
+      "description": "Критерий REQ-006.1 помечен «подлежит пересмотру после согласования с PO».",
+      "impact": "Неоднозначный pass/fail по производительности, переработка тестов.",
+      "recommendation": "Подтверждение PO до фиксации порогов.",
+      "source_ref": "confluence:589825@v2#REQ-006.1"
+    },
+    {
+      "id": "RISK-BLOCK-1",
+      "category": "security",
+      "severity": "medium",
+      "req_ids": ["REQ-009"],
+      "description": "Блокировка учётной записи применяется независимо от устройства и IP.",
+      "impact": "Вектор DoS: злоумышленник блокирует чужой аккаунт 5 неудачными входами.",
+      "recommendation": "Учесть в security-review; при необходимости предусмотреть защитные меры вне текущего источника.",
+      "source_ref": "confluence:589825@v2#REQ-009.1"
+    },
+    {
+      "id": "RISK-EMAIL-1",
+      "category": "integration",
+      "severity": "medium",
+      "req_ids": ["REQ-007", "REQ-012"],
+      "description": "Зависимость от внешнего email-провайдера; SLA доставки 5 минут и цикл повторов (до 3 попыток с интервалом 1 минута) могут не согласовываться по времени.",
+      "impact": "Недостижимость SLA доставки, потери писем.",
+      "recommendation": "Проверить интеграцию и поведение повторов на стенде.",
+      "source_ref": "confluence:589825@v2#REQ-007"
+    },
+    {
+      "id": "RISK-CSV-1",
+      "category": "data_format",
+      "severity": "medium",
+      "req_ids": ["REQ-008", "REQ-011"],
+      "description": "CSV использует неразрывный пробел как разделитель тысяч, запятую как десятичный разделитель и точку с запятой как разделитель полей.",
+      "impact": "Проблемы парсинга и импорта в сторонних инструментах, локаль-зависимость.",
+      "recommendation": "Проверить открытие CSV в целевых инструментах и кодировку UTF-8.",
+      "source_ref": "confluence:589825@v2#REQ-008.1"
+    },
+    {
+      "id": "RISK-PAGINATION-1",
+      "category": "requirements_coupling",
+      "severity": "low",
+      "req_ids": ["REQ-001", "REQ-002", "REQ-008"],
+      "description": "Сохранение фильтров «при переходе между страницами списка» (REQ-002.1) и понятие «текущие фильтры» для экспорта (REQ-008) зависят от нерешённого механизма вывода списка (REQ-001.1).",
+      "impact": "Разные ожидаемые результаты при разных механизмах вывода; риск переработки тестов навигации и экспорта.",
+      "recommendation": "Зафиксировать механизм до проектирования тестов (ISS-001).",
+      "source_ref": "confluence:589825@v2#REQ-002.1"
+    },
+    {
+      "id": "RISK-PWD-ALGO-1",
+      "category": "security",
+      "severity": "low",
+      "req_ids": ["REQ-015"],
+      "description": "Формулировка «алгоритм — не ниже bcrypt/Argon2» не задаёт конкретный алгоритм и параметры.",
+      "impact": "Формальная проверяемость хеширования затруднена.",
+      "recommendation": "Уточнить алгоритм и параметры при security-review.",
+      "source_ref": "confluence:589825@v2#REQ-015"
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "ASM-001",
+      "req_ids": ["REQ-003"],
+      "text": "«11 цифр после +7» трактуется как 11 цифр в номере вместе с 7 (то есть 10 цифр после +7) согласно маске.",
+      "confirmed": false,
+      "note": "Не является основанием для артефактов; требует ответа на ISS-002."
+    },
+    {
+      "id": "ASM-002",
+      "req_ids": ["REQ-008", "REQ-011"],
+      "text": "В CSV сумма выводится без символа «₽», валюта — отдельной колонкой.",
+      "confirmed": false,
+      "note": "Производное от REQ-008.1 и REQ-011.1; не является основанием для артефактов."
+    },
+    {
+      "id": "ASM-003",
+      "req_ids": ["REQ-012"],
+      "text": "После истечения ссылки подтверждения пользователь запрашивает новое письмо.",
+      "confirmed": false,
+      "note": "Требует ответа на ISS-007; не является основанием для артефактов."
+    },
+    {
+      "id": "ASM-004",
+      "req_ids": ["REQ-016"],
+      "text": "Кнопка «Повторить» повторно запрашивает список заказов.",
+      "confirmed": false,
+      "note": "Поведение выводимо как повторный запрос; не влияет на ready-статус."
+    },
+    {
+      "id": "ASM-005",
+      "req_ids": ["REQ-005"],
+      "text": "Требования «минимум одна заглавная буква» и «минимум одна цифра» из REQ-005 продолжают действовать вместе с перечнем допустимых символов из REQ-005.1.",
+      "confirmed": false,
+      "note": "REQ-005.1 не отменяет норм REQ-005; допущение не является основанием для артефактов."
+    },
+    {
+      "id": "ASM-006",
+      "req_ids": ["REQ-009"],
+      "text": "Фиксированный текст сообщения о блокировке дополняется обратным отсчётом остатка времени.",
+      "confirmed": false,
+      "note": "Совмещение REQ-009 и REQ-009.1; не влияет на ready-статус, но не является основанием для артефактов."
+    }
+  ],
+  "traceability": [
+    {"req_id": "REQ-001", "source_refs": ["confluence:589825@v2#REQ-001", "confluence:589825@v2#REQ-001.1"]},
+    {"req_id": "REQ-002", "source_refs": ["confluence:589825@v2#REQ-002", "confluence:589825@v2#REQ-002.1"]},
+    {"req_id": "REQ-003", "source_refs": ["confluence:589825@v2#REQ-003", "confluence:589825@v2#REQ-003.1"]},
+    {"req_id": "REQ-004", "source_refs": ["confluence:589825@v2#REQ-004", "confluence:589825@v2#REQ-004.1"]},
+    {"req_id": "REQ-005", "source_refs": ["confluence:589825@v2#REQ-005", "confluence:589825@v2#REQ-005.1"]},
+    {"req_id": "REQ-006", "source_refs": ["confluence:589825@v2#REQ-006", "confluence:589825@v2#REQ-006.1"]},
+    {"req_id": "REQ-007", "source_refs": ["confluence:589825@v2#REQ-007", "confluence:589825@v2#REQ-007.1"]},
+    {"req_id": "REQ-008", "source_refs": ["confluence:589825@v2#REQ-008", "confluence:589825@v2#REQ-008.1"]},
+    {"req_id": "REQ-009", "source_refs": ["confluence:589825@v2#REQ-009", "confluence:589825@v2#REQ-009.1"]},
+    {"req_id": "REQ-010", "source_refs": ["confluence:589825@v2#REQ-010"]},
+    {"req_id": "REQ-011", "source_refs": ["confluence:589825@v2#REQ-011", "confluence:589825@v2#REQ-011.1"]},
+    {"req_id": "REQ-012", "source_refs": ["confluence:589825@v2#REQ-012"]},
+    {"req_id": "REQ-013", "source_refs": ["confluence:589825@v2#REQ-013", "confluence:589825@v2#REQ-001.1"]},
+    {"req_id": "REQ-014", "source_refs": ["confluence:589825@v2#REQ-014"]},
+    {"req_id": "REQ-015", "source_refs": ["confluence:589825@v2#REQ-015"]},
+    {"req_id": "REQ-016", "source_refs": ["confluence:589825@v2#REQ-016"]}
+  ],
+  "gate1": {
+    "verdict": "not_passed",
+    "ready_req_ids": [
+      "REQ-002",
+      "REQ-004",
+      "REQ-005",
+      "REQ-007",
+      "REQ-009",
+      "REQ-011",
+      "REQ-013",
+      "REQ-014",
+      "REQ-015",
+      "REQ-016"
+    ],
+    "blocked_req_ids": [
+      "REQ-001",
+      "REQ-003",
+      "REQ-006",
+      "REQ-008",
+      "REQ-010",
+      "REQ-012"
+    ],
+    "blockers": ["ISS-005", "ISS-006"],
+    "conditions": [
+      "PO принимает решение по конфликту REQ-008 ↔ REQ-010 (ISS-005, ISS-006) и фиксирует приоритетное условие доступа.",
+      "PO подтверждает или изменяет критерии REQ-006.1 (ISS-004).",
+      "Закрыты противоречие и неполнота REQ-003 (ISS-002, ISS-003).",
+      "Определён механизм вывода списка заказов для REQ-001.1 (ISS-001).",
+      "Дополнено поведение REQ-012: истёкшая ссылка и обратная связь при лимите повторной отправки (ISS-007, ISS-008).",
+      "Получен sign-off документа (Draft → согласованная версия) либо явное решение продолжать на Draft (RISK-DRAFT-1).",
+      "Явное подтверждение пользователя на продолжение только по ready-подмножеству при сохранении заблокированных REQ (HITL)."
+    ]
+  },
+  "reviewer_pass": {
+    "pattern": "Reviewer (один независимый проход)",
+    "checks": [
+      {"criterion": "У каждого REQ есть статус", "result": "pass", "detail": "16/16, значения из допустимого набора"},
+      {"criterion": "У каждой проблемы есть тип, критичность, REQ и вопрос", "result": "pass", "detail": "8/8 issues, по одному вопросу на issue"},
+      {"criterion": "Сводка по статусам сходится с таблицей и реестром", "result": "pass", "detail": "ready 10 + ambiguous 2 + conflict 3 + incomplete 1 = 16; blocked 6"},
+      {"criterion": "Все противоречия, неоднозначности и риски отражены", "result": "pass", "detail": "2 конфликта, 2 неоднозначности, 2 неполноты, 9 рисков, 6 допущений"},
+      {"criterion": "Нет сведений вне источника", "result": "pass", "detail": "формулировки и значения только из requirements.md/source_page.md; допущения помечены confirmed=false"},
+      {"criterion": "Секреты не перенесены", "result": "pass", "detail": "значение тестового пароля отсутствует, зафиксирован только факт (RISK-SECRET-1)"},
+      {"criterion": "ready только при отсутствии открытых проблем", "result": "pass", "detail": "у всех 10 ready REQ список issues пуст"}
+    ],
+    "corrections": [
+      "REQ-003: статус ambiguous → conflict (ISS-002 имеет тип conflict — противоречие внутри требования).",
+      "Добавлен риск RISK-PAGINATION-1 (связка REQ-001.1 ↔ REQ-002.1/REQ-008), на статусы не влияет.",
+      "Добавлены допущения ASM-005 (REQ-005) и ASM-006 (REQ-009) для явно отмеченных проверенных, но не признанных проблемами мест.",
+      "Пересчитаны и сверены counts: 10 / 2 / 3 / 1 / 0 / 0, total 16."
+    ]
+  }
+}

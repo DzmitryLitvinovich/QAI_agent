@@ -1,0 +1,571 @@
+﻿{
+    "run_id":  "run-20261213T182902Z-589825",
+    "generated_at":  "2026-12-13T18:45:00Z",
+    "canonicalization":  "UTF-8 JSON, ConvertTo-Json -Compress, SHA-256 hex",
+    "operations":  [
+                       {
+                           "operation_id":  "jira-create-TASK-001",
+                           "target":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-001",
+                           "req_ids":  [
+                                           "REQ-002"
+                                       ],
+                           "payload_hash":  "fa5251c5f36118c6ea101e4eff412212561a0c6ad28cd01411cacaccf9128870"
+                       },
+                       {
+                           "operation_id":  "jira-create-TASK-002",
+                           "target":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-002",
+                           "req_ids":  [
+                                           "REQ-004"
+                                       ],
+                           "payload_hash":  "4e3c6960338b5bdf9bdf37a082233906fca6ebcb12bedc84b061f2d77a37a63e"
+                       },
+                       {
+                           "operation_id":  "jira-create-TASK-003",
+                           "target":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-003",
+                           "req_ids":  [
+                                           "REQ-005"
+                                       ],
+                           "payload_hash":  "9fae50c3a6e3890ee252f7307e8190d3f1640bae67b6a35f13536cf596da0e86"
+                       },
+                       {
+                           "operation_id":  "jira-create-TASK-004",
+                           "target":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-004",
+                           "req_ids":  [
+                                           "REQ-007"
+                                       ],
+                           "payload_hash":  "bbf31e35afcc4a3c811bc7fc6a486fb6b7c1252736f852582ab86ca237de5504"
+                       },
+                       {
+                           "operation_id":  "jira-create-TASK-005",
+                           "target":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-005",
+                           "req_ids":  [
+                                           "REQ-007"
+                                       ],
+                           "payload_hash":  "0310713660e5f913bede3742b9cb13965cf2d02ca3146365e007953b19089d4e"
+                       },
+                       {
+                           "operation_id":  "jira-create-TASK-006",
+                           "target":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-006",
+                           "req_ids":  [
+                                           "REQ-009"
+                                       ],
+                           "payload_hash":  "7d5eab2798822ef42381cc1a12aa6e8867d84472b1b859e1b2c9a9ad4b85c772"
+                       },
+                       {
+                           "operation_id":  "jira-create-TASK-007",
+                           "target":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-007",
+                           "req_ids":  [
+                                           "REQ-011"
+                                       ],
+                           "payload_hash":  "2470e90d7a8f4b0b1137fe881b1cb912e6a8fe632c1244205c6a52b78599063f"
+                       },
+                       {
+                           "operation_id":  "jira-create-TASK-008",
+                           "target":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-008",
+                           "req_ids":  [
+                                           "REQ-013"
+                                       ],
+                           "payload_hash":  "de89bc208446d953f9377ab2650f102d6a2ff8ee7e160f75cbcc83f13362ce2b"
+                       },
+                       {
+                           "operation_id":  "jira-create-TASK-009",
+                           "target":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-009",
+                           "req_ids":  [
+                                           "REQ-014"
+                                       ],
+                           "payload_hash":  "63abd5184c498ecc3e6ce50c5d4e7e7a0f5255a8d4e793343efbf666319dd153"
+                       },
+                       {
+                           "operation_id":  "jira-create-TASK-010",
+                           "target":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-010",
+                           "req_ids":  [
+                                           "REQ-015"
+                                       ],
+                           "payload_hash":  "2d82174b16f847e9f5f6b5919780d43738168b79950ff966ff6bd75e19a23637"
+                       },
+                       {
+                           "operation_id":  "jira-create-TASK-011",
+                           "target":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-011",
+                           "req_ids":  [
+                                           "REQ-015"
+                                       ],
+                           "payload_hash":  "890e0c6e2aae503a20e3d81764e0e31851cf2039d51ef7382f5dfb47621836b1"
+                       },
+                       {
+                           "operation_id":  "jira-create-TASK-012",
+                           "target":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-012",
+                           "req_ids":  [
+                                           "REQ-016"
+                                       ],
+                           "payload_hash":  "86dceb90ee5615bf44c903fb77618b3c2b8e306cd33a3d8b25ac3e5778957506"
+                       },
+                       {
+                           "operation_id":  "jira-create-TASK-013",
+                           "target":  "jira:KAN",
+                           "entity_type":  "issue",
+                           "local_id":  "TASK-013",
+                           "req_ids":  [
+                                           "REQ-016"
+                                       ],
+                           "payload_hash":  "c120d6defd478d810c081415397f4477cc10c28f80a1c58bf6d6562eaf0b6ec8"
+                       },
+                       {
+                           "operation_id":  "qase-suite-SUITE-01",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "suite",
+                           "local_id":  "SUITE-01",
+                           "payload_hash":  "e1ac49ddc8ec344c0340829c5ec85a41831129768d1d5664372f59562bd706d5"
+                       },
+                       {
+                           "operation_id":  "qase-suite-SUITE-02",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "suite",
+                           "local_id":  "SUITE-02",
+                           "payload_hash":  "65ef5d1600472dac5c3e5efdc245757a7ab90dee9a174404f86b56a8901a0475"
+                       },
+                       {
+                           "operation_id":  "qase-suite-SUITE-03",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "suite",
+                           "local_id":  "SUITE-03",
+                           "payload_hash":  "f41ee0e39b37de387836069506550bf8b88a9a905871f7e0cc3387be4b02d2e5"
+                       },
+                       {
+                           "operation_id":  "qase-suite-SUITE-04",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "suite",
+                           "local_id":  "SUITE-04",
+                           "payload_hash":  "67cba7feddf8afe33f279d4c0a18880c7e33ed20f231c4dcb263c2d9ff306c9b"
+                       },
+                       {
+                           "operation_id":  "qase-suite-SUITE-05",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "suite",
+                           "local_id":  "SUITE-05",
+                           "payload_hash":  "2cd75725122101c76ce228305002e440032709de470c981f2a82c9e6df55fa85"
+                       },
+                       {
+                           "operation_id":  "qase-suite-SUITE-06",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "suite",
+                           "local_id":  "SUITE-06",
+                           "payload_hash":  "cb2727bef269f5fe30958458a11a1cad7e5e1ee2735e7bfc650e4fd8d18520d2"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-001",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-001",
+                           "payload_hash":  "759773827f48ea9de282842f078158376405080b2d34436487b8194ea0c5d60c"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-002",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-002",
+                           "payload_hash":  "9a953f34e33ab9957f47a3a5c0f53c3589a11772edf92274fd9d28ee66e091cc"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-003",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-003",
+                           "payload_hash":  "54fdbbe23e1ffc87e5623a921e85aca8968f19edff72c5a04e781642bd2a06d7"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-004",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-004",
+                           "payload_hash":  "5fe850572705e3c6939d3e4a042cea7d7e5f8d28ada53f1af53f0bc58db5bd11"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-005",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-005",
+                           "payload_hash":  "d5d23c231551b25c2385b2bb8a126fd871a1efe07f23eed2d72fa06f3c15cdb4"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-006",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-006",
+                           "payload_hash":  "458588e81f23113cdf6928b90bd8f9bae6e27376c52a49b0f861855b8c6531fe"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-007",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-007",
+                           "payload_hash":  "aa3086de4266ee623964bfdc66c85548675722717ec824b02305829f1d8b13d5"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-008",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-008",
+                           "payload_hash":  "a5ebfa1a8cd810ad8d82fc707acb472f77b82057ca6730bf0dbcd801d656ed69"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-009",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-009",
+                           "payload_hash":  "d5b48e48c6a5e813132721b2f489ad03746c33c622e450117110040c62612dcf"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-010",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-010",
+                           "payload_hash":  "4334585c96f82f5a783facc2001efe45497bdbde1e4e51b7cd7aa88837757d00"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-011",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-011",
+                           "payload_hash":  "1f04fa6d505c844293abf6e532dcb538f68334731cef014d17e33244c9b51e89"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-012",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-012",
+                           "payload_hash":  "9bb061e907ddf686dcbd7c4227a1c142fda2edbb30c6c2848782fe02e3238e9a"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-013",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-013",
+                           "payload_hash":  "1660e2155053a16298b418d5ac2c14e962c127012b433791f5ae8c0f31114aa1"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-014",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-014",
+                           "payload_hash":  "337611c7b49e36c3097648ac9727a37d83a8474d245bbc7324ac5d4524170153"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-015",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-015",
+                           "payload_hash":  "f24067e4811121d5437fb376a5085c77a6d24d2fe0c82c2af1c7d42079a334d4"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-016",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-016",
+                           "payload_hash":  "9cd2e2fb3d54d204ac1a26f36c8687df7e95df3850a9e251b59ca22d7b9baea3"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-017",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-017",
+                           "payload_hash":  "9f336ea2a074cd4b17a51ecf97793dab2e174b33554a7288a4c73e3383699fb4"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-018",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-018",
+                           "payload_hash":  "b917b2262c61e9ad696f5570b65407fc79a5da6470cd90667b3c030cc9106a8d"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-019",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-019",
+                           "payload_hash":  "f657f60b76319a0e6be46128e8c45a49f9ca0ff7ec786c91581f8df4f366ba20"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-020",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-020",
+                           "payload_hash":  "4592f44b980dcdf6c044df5bde4a1d90c801d28b43c0631696ff9842916be3f0"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-021",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-021",
+                           "payload_hash":  "97feff9c4b36f0577c91477f7f96f06bcb0140d2ca47a9f272b266b0e7733961"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-022",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-022",
+                           "payload_hash":  "a4d49ea8af1abcf865b753e68bb9ad38dd1ec1d486f7cc3eebbb932f0c773f19"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-023",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-023",
+                           "payload_hash":  "e7bd8ac7a1e272280ad384ae15cbb8ab364312aaa22942d391c3af3e3e7324fb"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-024",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-024",
+                           "payload_hash":  "93cd70f410a19f6ce135ea7d85351602784a91902078cb66436b8ca6b206bf5c"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-025",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-025",
+                           "payload_hash":  "4740075c2068f4e0ab6fe1e0b44387fed3dab04e96074544679e3c85b63c9a5e"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-026",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-026",
+                           "payload_hash":  "5842df49a0b98ca91fea18bee4143e4c60c49fcf0daa67867651e049357def66"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-027",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-027",
+                           "payload_hash":  "e9eeef898c05f78d6071cc65e98e995c97506330bbf7dcdad2b0611dded2f230"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-028",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-028",
+                           "payload_hash":  "5a6769b83f42851b82d8b9ef2154af62b6551b38f6a5fd97877b74341a8dfef7"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-029",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-029",
+                           "payload_hash":  "252ba4163d6653b22d5c6b2077e5c0df0d86ca1f2990c0ba445e52cf19f225db"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-030",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-030",
+                           "payload_hash":  "c41f3fd0965800576166f39ac20fb38d8cf6b0b2d304f2bf4c17484c7486b20b"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-031",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-031",
+                           "payload_hash":  "5005de99ba80745647445ba650e9bb474783f8f6bfd05b21c5e09c9bbbb4c227"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-032",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-032",
+                           "payload_hash":  "bb884f5b67d1cb8a5c4a5948586f102d92bb58dd6fee5e93afd4e6c8149ea25a"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-033",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-033",
+                           "payload_hash":  "bc85b7927bc56dd03884e4a4f196a798a2f0236376e89efb6a9dd2593c07e1f8"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-034",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-034",
+                           "payload_hash":  "8d3bcd4873ef19cb8b8a08376c780beec88cdd74d15f2ac513f525ef96009ece"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-035",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-035",
+                           "payload_hash":  "63c623227e752304cf5ccf0dea6c261619d7060b59678e4483f041561c331ae5"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-036",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-036",
+                           "payload_hash":  "71f9ae2d2cc6182a20c7f5aa684f79dbf5e093bc9ded7a53ca9c501cb96afe99"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-037",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-037",
+                           "payload_hash":  "562b61bf30197aa4e2e3f74507928cefee4fd3532526f26b590bdda9056d465b"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-038",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-038",
+                           "payload_hash":  "98f7820377941004489263884d25df1ec2e1e65bf5aa35dc7ea018c3899cdbe6"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-039",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-039",
+                           "payload_hash":  "424ad85dfdbd1b639e9635f8ee3916dd7fd25af308ec533c8b4d8fc9c8ad535b"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-040",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-040",
+                           "payload_hash":  "5a16345b9214ee65c69aab3971b66f4f910422fe239c20597e0997a52bec3d36"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-041",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-041",
+                           "payload_hash":  "437e25df3974dbd5e3d99d559547038fb00a44244274772bffbe7f76236b0cfb"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-042",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-042",
+                           "payload_hash":  "d7d7fe43ecf3b6d9e50ad36ec1b857f277fae5d87141433aa355122ef2a00abb"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-043",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-043",
+                           "payload_hash":  "3a82aa7f6f426916e49e2ee144909a8aa0db110c549879426fe0be63f7a26ea3"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-044",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-044",
+                           "payload_hash":  "94b92e5f2c9e14c28e75aab77ef43a87e57edba5552697bddae56f7c7d1d63d9"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-045",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-045",
+                           "payload_hash":  "56a42c03ba356ea4c5ffa2a0ba504205cf90f64a79841eb399a2d2a94c6a7064"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-046",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-046",
+                           "payload_hash":  "4c65127f8f0a2453cecefb3fe7d37c6a6a405f9f42feb14eaef2ee0bb9dbc16c"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-047",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-047",
+                           "payload_hash":  "cc3550de272f963505b267523c8ee748b4a8ae54d28cb7b930b20fb967af57df"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-048",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-048",
+                           "payload_hash":  "0d9b59c53ca8edb2296ebca3f153f7c120ab5c4e1efac1df05118156161adc1c"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-049",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-049",
+                           "payload_hash":  "dba9d15614bbe055464f00afb4d2c583cc6433c7c752f95f537d7dddf4ab1888"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-050",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-050",
+                           "payload_hash":  "2c4dc1e32591f2ac2b5ad449683d460aebcb7bdb95d37ce0e9715ac20a216db5"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-051",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-051",
+                           "payload_hash":  "7b154c3e6d676a73c9ae8e7a72f432e6d78bb6bfe4bea511689b1c7493da185d"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-052",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-052",
+                           "payload_hash":  "d871b4206b63984717b069d63dbeb9e9ed06fd355f48fe2c94b95f614fb514f4"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-053",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-053",
+                           "payload_hash":  "3da4d325f9c1e14353365f55c661e82e699d9ba4f9408d8f073ed0fccdce94df"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-054",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-054",
+                           "payload_hash":  "d921ebddf473370499ce34b5a3ed791ce9cf88777c7b6580107e2de8e2e33b15"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-055",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-055",
+                           "payload_hash":  "e665e92694ed05bf44c4c61d9bc9be294939ec9a7bd3455980636ba5926f6f72"
+                       },
+                       {
+                           "operation_id":  "qase-case-TC-056",
+                           "target":  "qase:TESTAI",
+                           "entity_type":  "case",
+                           "local_id":  "TC-056",
+                           "payload_hash":  "06dd3135776a0645c3268e9fbea5af44e163cc4d408ed8a99535994305b5e96c"
+                       }
+                   ]
+}

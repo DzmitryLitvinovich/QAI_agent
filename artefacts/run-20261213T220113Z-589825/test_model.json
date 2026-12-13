@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-20261213T220113Z-589825",
+  "generated_at": "2026-12-13T19:05:54Z",
+  "designer": "orchestrator (coverage reconciliation)",
+  "mode": "reference_only_no_new_design",
+  "basis": "Пользователь подтвердил закрытие run без записей (APPR-1): все 10 ready REQ уже покрыты сьютами 1–9 / кейсами 1–40 в TESTAI.",
+  "source": {
+    "source_ref": "confluence:589825@v2",
+    "page_id": 589825,
+    "source_version": 2,
+    "snapshot_token": "v:2",
+    "document_status": "Draft"
+  },
+  "target": {
+    "qase_project": "TESTAI",
+    "qase_project_title": "testAi"
+  },
+  "existing_qase_state": {
+    "suites": 9,
+    "cases": 40
+  },
+  "suites": [],
+  "cases": [],
+  "coverage": {
+    "REQ-002": [
+      {
+        "suites": [
+          1
+        ],
+        "cases": "4-7"
+      }
+    ],
+    "REQ-004": [
+      {
+        "suites": [
+          2
+        ],
+        "cases": "8-10"
+      }
+    ],
+    "REQ-005": [
+      {
+        "suites": [
+          3
+        ],
+        "cases": "11-17"
+      }
+    ],
+    "REQ-007": [
+      {
+        "suites": [
+          5
+        ],
+        "cases": "22-23"
+      }
+    ],
+    "REQ-009": [
+      {
+        "suites": [
+          4
+        ],
+        "cases": "18-21"
+      }
+    ],
+    "REQ-011": [
+      {
+        "suites": [
+          6
+        ],
+        "cases": "24-27"
+      }
+    ],
+    "REQ-013": [
+      {
+        "suites": [
+          7
+        ],
+        "cases": "28-31"
+      }
+    ],
+    "REQ-014": [
+      {
+        "suites": [
+          8
+        ],
+        "cases": "32-33"
+      }
+    ],
+    "REQ-015": [
+      {
+        "suites": [
+          8
+        ],
+        "cases": "34-38"
+      }
+    ],
+    "REQ-016": [
+      {
+        "suites": [
+          9
+        ],
+        "cases": "39-40"
+      }
+    ]
+  },
+  "not_covered": [
+    {
+      "req_id": "REQ-001",
+      "status": "ambiguous",
+      "reason": "blocked_at_gate1",
+      "issues": [
+        "ISS-001"
+      ]
+    },
+    {
+      "req_id": "REQ-003",
+      "status": "conflict",
+      "reason": "blocked_at_gate1",
+      "issues": [
+        "ISS-002",
+        "ISS-003"
+      ]
+    },
+    {
+      "req_id": "REQ-006",
+      "status": "ambiguous",
+      "reason": "blocked_at_gate1",
+      "issues": [
+        "ISS-004"
+      ]
+    },
+    {
+      "req_id": "REQ-008",
+      "status": "conflict",
+      "reason": "blocked_at_gate1",
+      "issues": [
+        "ISS-005",
+        "ISS-009"
+      ]
+    },
+    {
+      "req_id": "REQ-010",
+      "status": "conflict",
+      "reason": "blocked_at_gate1",
+      "issues": [
+        "ISS-006"
+      ]
+    },
+    {
+      "req_id": "REQ-012",
+      "status": "incomplete",
+      "reason": "blocked_at_gate1",
+      "issues": [
+        "ISS-007",
+        "ISS-008"
+      ]
+    }
+  ],
+  "gaps_in_scope": [],
+  "assumptions_used": [],
+  "summary": {
+    "suites_count": 0,
+    "cases_count": 0,
+    "in_scope_reqs_count": 10,
+    "covered_reqs_count": 10,
+    "not_covered_reqs_count": 6
+  },
+  "gate3": {
+    "verdict": "not_applicable_no_new_design",
+    "basis": "Новый дизайн не выполнялся: покрытие обеспечено существующими сьютами 1–9 / кейсами 1–40, сверено по названиям кейсов в TESTAI."
+  },
+  "previous_run_artifacts": {
+    "run_id": "run-20261213T213908Z-589825",
+    "test_model": "run-20261213T213908Z-589825/test_model.json",
+    "created_suites": [
+      "SUITE-01",
+      "SUITE-02",
+      "SUITE-03",
+      "SUITE-04"
+    ],
+    "created_cases": 17
+  }
+}

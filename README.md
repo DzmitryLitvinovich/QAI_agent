@@ -1,0 +1,122 @@
+# QAI Agent — Multi-Agent QA Workflow
+
+Учебный проект по декомпозиции QA Agent Instructions на специализированных агентов и организации их совместной работы в OpenCode.
+
+Проект рассчитан на запуск из IntelliJ IDEA через встроенный Terminal. Основной агент — `qa-orchestrator`; он управляет workflow и делегирует отдельные этапы специализированным агентам.
+
+## 1. Архитектура
+
+| Агент | Роль | Результат |
+|---|---|---|
+| `qa-orchestrator` | Координирует процесс, вызывает subagents, проверяет Quality Gates, управляет подтверждениями и интеграциями | `state.json`, `summary.md` и контроль всего workflow |
+| `requirement-review` | Анализирует полноту, однозначность, противоречия и риски требований | `requirements_review.md`, `requirements_review.json` |
+| `task-design` | Проектирует Jira-задачи только по требованиям со статусом `ready` | `jira_tasks.json` |
+| `test-design` | Проектирует Qase suites и test cases по требованиям со статусом `ready` | `test_model.json` |
+
+Общие правила, порядок этапов, контракты артефактов и Quality Gates находятся в `AGENTS.md`. Детальные инструкции конкретных этапов находятся в Skills (`.opencode/skills/*/SKILL.md`).
+
+## 2. Структура проекта
+
+```text
+QAI_agent/
+├── AGENTS.md
+├── README.md
+├── opencode.json
+├── .env
+├── .gitignore
+├── .opencode/
+│   ├── agents/
+│   │   ├── qa-orchestrator.md
+│   │   ├── requirement-review.md
+│   │   ├── task-design.md
+│   │   └── test-design.md
+│   ├── skills/
+│   │   ├── requirement-review/SKILL.md
+│   │   ├── task-design/SKILL.md
+│   │   └── test-design/SKILL.md
+│   └── plugins/
+│       └── confluence.ts
+└── artefacts/
+```
+
+## 3. Использованные интеграции
+
+- **Confluence** — чтение страницы требований через локальный plugin `.opencode/plugins/confluence.ts`.
+- **Jira** — MCP endpoint Atlassian, настроенный в `opencode.json`.
+- **Qase** — MCP server, запускаемый через `npx`; токен передаётся через `QASE_API_TOKEN`.
+
+Для Confluence необходимы переменные окружения:
+- `CONFLUENCE_URL`
+- `CONFLUENCE_EMAIL`
+- `CONFLUENCE_API_TOKEN`
+
+Для Qase:
+- `QASE_API_TOKEN`
+
+Перед запуском создай локальный `.env` или настрой переменные окружения ОС/IDE. Не коммить `.env` и не вставляй реальные токены в `opencode.json`, инструкции агентов или артефакты.
+
+## 4. Запуск из IntelliJ IDEA
+
+1. Открой папку `QAI_agent` в IntelliJ IDEA.
+2. Установи Node.js и OpenCode, если они ещё не установлены.
+3. Открой встроенный Terminal в IDEA (`Alt+F12`).
+4. Проверь доступность OpenCode:
+
+   ```bash
+   opencode --version
+   ```
+
+5. Настрой переменные окружения для Confluence и Qase (см. раздел выше). Для Jira пройди предусмотренную Atlassian авторизацию, если OpenCode её запросит.
+6. Из корня проекта запусти:
+
+   ```bash
+   opencode
+   ```
+
+7. Используй `qa-orchestrator` (он указан как `default_agent` в `opencode.json`).
+
+Перед первым запуском проверь доступность MCP-интеграций и используй безопасный dry-run. Не разрешай запись в Jira/Qase до просмотра preview и отдельного явного подтверждения.
+
+## 5. Пример задания Orchestrator
+
+Подставь реальные идентификаторы своей страницы и проектов:
+
+```text
+Выполни QA workflow для Confluence page ID: <PAGE_ID>.
+Jira project key: <PROJECT_KEY>.
+Qase project code: <QASE_CODE>.
+Создай новый run_id и сохрани артефакты в artefacts/<run_id>/.
+Сначала выполни анализ требований и подготовь dry-run preview.
+Не создавай и не изменяй сущности в Jira/Qase до отдельного подтверждения.
+```
+
+## 6. Workflow и контроль качества
+
+1. Orchestrator получает исходные требования из Confluence и сохраняет нормализованный `requirements.md`.
+2. `requirement-review` выполняет анализ и формирует отчёт со статусами `ready`, `ambiguous`, `conflict`, `incomplete`.
+3. После проверки Gate 1 Orchestrator передаёт готовые требования агентам `task-design` и `test-design`.
+4. Специализированные агенты создают локальные проектные артефакты, но не выполняют внешние write-операции.
+5. Orchestrator проверяет Jira/Test Design Quality Gates, формирует dry-run preview и запрашивает подтверждение.
+6. Только после подтверждения Orchestrator выполняет разрешённые внешние операции, проверяет возможные дубликаты и сохраняет результаты.
+7. Итоговый `summary.md` фиксирует результаты, блокеры и статусы Quality Gates.
+
+В `AGENTS.md` определены пять Quality Gates: Requirements Review, Jira Design, Test Design, External Write и Final.
+
+## 7. Демонстрационные результаты
+
+В `artefacts/` сохранены два исторических запуска исходного проекта. Они демонстрируют:
+- нормализацию 11 требований и их классификацию;
+- выявление противоречий, неоднозначностей, неполноты и риска секрета в источнике;
+- проектирование 6 Jira-задач, 5 Qase suites и 23 test cases для требований со статусом `ready`;
+- повторный запуск с поиском уже существующих сущностей и отказом от их повторного создания.
+
+## 8. Надёжность и ограничения
+
+В `AGENTS.md` заданы правила:
+- **Idempotency:** operation ledger, предварительный поиск, сверка payload и read-back; при неопределённом исходе запись получает статус `unknown` до reconciliation.
+- **Partial Failures:** успешные результаты сохраняются независимо от ошибок соседних операций; предусмотрены checkpoints и безопасное возобновление.
+- **Human in the Loop:** внешние create/write операции запрещены до явного подтверждения пользователя, привязанного к целевому проекту и payload.
+
+Это правила и контракты поведения агентов. Их реальное выполнение зависит от подключённых MCP-инструментов и должно быть проверено в окружении запуска. Предварительный поиск и ledger не гарантируют строгую exactly-once семантику, если целевая API не поддерживает idempotency key или уникальные ограничения.
+
+Документация OpenCode: https://opencode.ai/docs/
