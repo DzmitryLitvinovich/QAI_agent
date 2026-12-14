@@ -13,7 +13,7 @@
 | `task-design` | Проектирует Jira-задачи только по требованиям со статусом `ready` | `jira_tasks.json` |
 | `test-design` | Проектирует Qase suites и test cases по требованиям со статусом `ready` | `test_model.json` |
 
-Общие правила, порядок этапов, контракты артефактов и Quality Gates находятся в `AGENTS.md`. Детальные инструкции конкретных этапов находятся в Skills (`.opencode/skills/*/SKILL.md`).
+Общие правила находятся в AGENTS.md. Порядок этапов, контракты артефактов и Quality Gates определены в .opencode/agents/qa-orchestrator.md. Детальные инструкции конкретных этапов находятся в Skills (.opencode/skills/*/SKILL.md).
 
 ## 2. Структура проекта
 
