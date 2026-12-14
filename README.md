@@ -98,13 +98,13 @@ Qase project code: <QASE_CODE>.
 4. Специализированные агенты создают локальные проектные артефакты, но не выполняют внешние write-операции.
 5. Orchestrator проверяет Jira/Test Design Quality Gates, формирует dry-run preview и запрашивает подтверждение.
 6. Только после подтверждения Orchestrator выполняет разрешённые внешние операции, проверяет возможные дубликаты и сохраняет результаты.
-7. Итоговый `summary.md` фиксирует результаты, блокеры и статусы Quality Gates.
+7. После успешной сверки всех операций на Gate 4 оркестратор формирует отчёт. Итоговый `summary.md` фиксирует результаты, блокеры и статусы Quality Gates.
 
-В `AGENTS.md` определены пять Quality Gates: Requirements Review, Jira Design, Test Design, External Write и Final.
+В `.opencode/agents/qa-orchestrator.md` определены пять Quality Gates: Requirements Review, Jira Design, Test Design, External Write и Final.
 
 ## 7. Надёжность и ограничения
 
-В `AGENTS.md` заданы правила:
+В `AGENTS.md` и `.opencode/agents/qa-orchestrator.md` заданы правила:
 - **Idempotency:** operation ledger, предварительный поиск, сверка payload и read-back; при неопределённом исходе запись получает статус `unknown` до reconciliation.
 - **Partial Failures:** успешные результаты сохраняются независимо от ошибок соседних операций; предусмотрены checkpoints и безопасное возобновление.
 - **Human in the Loop:** внешние create/write операции запрещены до явного подтверждения пользователя, привязанного к целевому проекту и payload.
