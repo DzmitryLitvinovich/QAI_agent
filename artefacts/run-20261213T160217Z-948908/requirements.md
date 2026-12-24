@@ -1,7 +1,7 @@
 # Требования: Личный кабинет пользователя (REQ-LK-001)
 
 **Источник:** Confluence, страница 589825 — «Требования к личному кабинету пользователя интернет-магазина: функционал, фильтрация заказов, редактирование профиля.»
-**Ссылка:** https://dmitrylitvinovich.atlassian.net/wiki/spaces/~5dc7f89237249a0c692fcf7f/pages/589825
+**Ссылка:** https://qa.example.invalid/wiki/spaces/~5dc7f89237249a0c692fcf7f/pages/589825
 **Пространство:** QA / Requirements (spaceId 229378)
 **Статус документа:** Draft
 **Автор:** Product Owner (Дмитрий Литвинович)

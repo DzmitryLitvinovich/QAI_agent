@@ -2,7 +2,7 @@
 
 **Дата:** 2026-12-13
 **Статус:** завершён; новых сущностей не создано — все элементы уже существовали (Idempotency)
-**Источник:** Confluence, стр. 589825 — https://dmitrylitvinovich.atlassian.net/wiki/spaces/~5dc7f89237249a0c692fcf7f/pages/589825 (версия 1, snapshot v:1, Draft)
+**Источник:** Confluence, стр. 589825 — https://qa.example.invalid/wiki/spaces/~5dc7f89237249a0c692fcf7f/pages/589825 (версия 1, snapshot v:1, Draft)
 **Предыдущий прогон:** run-20261213T144905Z-589825
 **Целевые системы:** Jira KAN (TestAI), Qase TESTAI
 

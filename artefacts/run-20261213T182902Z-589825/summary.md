@@ -16,7 +16,7 @@
 
 | Этап | Результат | Артефакт |
 |---|---|---|
-| Source read | 589825 v2, 10 834 символа, MCP getConfluenceContent | `source_page.md` (секрет заменён на `[REDACTED-SECRET]`) |
+| Source read | 589825 v2, 10 834 символа, MCP getConfluenceContent | локальная копия исключена из публикации |
 | Нормализация | 16 REQ, source_ref `confluence:589825@v2#REQ-XXX`, уточнения привязаны как `clarified_by` | `requirements.md` |
 | Requirements review | 16 REQ: ready 10 / blocked 6; 8 issues, 8 рисков, 4 допущения; Gate 1 `not_passed` | `requirements_review.md`, `requirements_review.json` |
 | Task design | 13 задач, покрытие ready 10/10, 6 REQ исключены с ISS-ссылками | `jira_tasks.json` |
@@ -82,7 +82,6 @@
 
 ```
 artefacts/run-20261213T182902Z-589825/
-  source_page.md                     — копия источника v2 (секрет замаскирован)
   requirements.md                    — 16 нормализованных REQ
   requirements_review.md             — отчёт ревью
   requirements_review.json           — реестр статусов, issues, risks, assumptions

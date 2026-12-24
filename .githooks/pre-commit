@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+scanner="$(git rev-parse --git-path tools/gitleaks.exe)"
+if [ ! -x "$scanner" ]; then scanner=gitleaks; fi
+exec "$scanner" git --pre-commit --staged --redact --no-banner .

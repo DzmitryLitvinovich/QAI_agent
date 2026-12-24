@@ -4,7 +4,7 @@
   "source_ref": {
     "type": "confluence_page",
     "page_id": "589825",
-    "url": "https://dmitrylitvinovich.atlassian.net/wiki/spaces/~5dc7f89237249a0c692fcf7f/pages/589825",
+    "url": "https://qa.example.invalid/wiki/spaces/~5dc7f89237249a0c692fcf7f/pages/589825",
     "version": 1
   },
   "target_tracker": {

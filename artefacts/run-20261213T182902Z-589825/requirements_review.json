@@ -2,14 +2,14 @@
   "schema_version": "1.0",
   "run_id": "run-20261213T182902Z-589825",
   "source_ref": "confluence:589825@v2",
-  "source_url": "https://dmitrylitvinovich.atlassian.net/wiki/pages/589825",
+  "source_url": "https://qa.example.invalid/wiki/pages/589825",
   "page_id": 589825,
   "source_version": 2,
   "snapshot_token": "v:2",
   "document_status": "Draft",
   "reviewed_at": "2026-12-13T18:29:02Z",
   "reviewed_input": "artefacts/run-20261213T182902Z-589825/requirements.md",
-  "source_copy": "artefacts/run-20261213T182902Z-589825/source_page.md",
+  "source_copy": null,
   "status_terminology": {
     "per_requirement": ["ready", "ambiguous", "conflict", "incomplete", "duplicate", "not_testable"],
     "blocked": "aggregate of all non-ready statuses"

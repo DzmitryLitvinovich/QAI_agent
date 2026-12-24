@@ -1,6 +1,6 @@
 # Ревью требований: Личный кабинет пользователя (REQ-LK-001)
 
-**Источник:** Confluence, страница 589825 — https://dmitrylitvinovich.atlassian.net/wiki/spaces/~5dc7f89237249a0c692fcf7f/pages/589825
+**Источник:** Confluence, страница 589825 — https://qa.example.invalid/wiki/spaces/~5dc7f89237249a0c692fcf7f/pages/589825
 **Нормализованный вход:** `requirements.md` (REQ-001 … REQ-011)
 **Дата ревью:** 2026-12-13, run-20261213T160217Z-948908
 **Статус документа-источника:** Draft, версия 1, автор Product Owner

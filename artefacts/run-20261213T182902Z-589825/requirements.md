@@ -6,7 +6,7 @@
 |---|---|
 | source_system | confluence |
 | source_ref | `confluence:589825@v2` |
-| source_url | https://dmitrylitvinovich.atlassian.net/wiki/pages/589825 |
+| source_url | https://qa.example.invalid/wiki/pages/589825 |
 | page_id | 589825 |
 | space_id | 229378 |
 | title | Требования к личному кабинету пользователя интернет-магазина: функционал, фильтрация заказов, редактирование профиля. |
@@ -15,7 +15,7 @@
 | fetched_at | 2026-12-13T18:29:02Z |
 | normalized_at | 2026-12-13T18:29:02Z |
 | run_id | run-20261213T182902Z-589825 |
-| source copy | `artefacts/run-20261213T182902Z-589825/source_page.md` |
+| source copy | исключена из публикации |
 
 **Правила нормализации.** Формулировки источника сохранены; бизнес-правила, роли, значения и expected results не добавлялись. Уточнения из раздела 6 источника закреплены за исходным REQ (маркер `clarified_by`). Идентификаторы REQ — из источника. Секрет из REQ-005/6.5 в артефакт не перенесён (см. RISK-SECRET-1).
 

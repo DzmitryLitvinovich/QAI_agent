@@ -7,7 +7,7 @@
     "stage":  "hitl_approval_pending",
     "source":  {
                    "system":  "confluence",
-                   "site":  "https://dmitrylitvinovich.atlassian.net",
+                   "site":  "https://qa.example.invalid",
                    "page_id":  "589825",
                    "space_id":  "229378",
                    "title":  "Требования к личному кабинету пользователя интернет-магазина: функционал, фильтрация заказов, редактирование профиля.",
@@ -33,7 +33,6 @@
 
                   ],
     "artefacts":  {
-                      "source_page_md":  "artefacts/run-20261213T182902Z-589825/source_page.md",
                       "requirements_md":  "artefacts/run-20261213T182902Z-589825/requirements.md",
                       "requirements_review_md":  "artefacts/run-20261213T182902Z-589825/requirements_review.md",
                       "requirements_review_json":  "artefacts/run-20261213T182902Z-589825/requirements_review.json",
@@ -59,8 +58,7 @@
                        "finished_at":  "2026-12-13T18:29:02Z",
                        "detail":  "Создан requirements.md: 16 REQ (REQ-001…REQ-016) с source_ref confluence:589825@v2#\u003cREQ\u003e, уточнения 6.1/6.3 привязаны как clarified_by. Секрет REQ-005 заменён на [REDACTED-SECRET].",
                        "outputs":  [
-                                       "artefacts/run-20261213T182902Z-589825/requirements.md",
-                                       "artefacts/run-20261213T182902Z-589825/source_page.md"
+                                       "artefacts/run-20261213T182902Z-589825/requirements.md"
                                    ]
                    },
                    {

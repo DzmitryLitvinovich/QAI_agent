@@ -8,7 +8,7 @@
     "version": 2,
     "snapshot_token": "v:2",
     "document_status": "Draft",
-    "source_url": "https://dmitrylitvinovich.atlassian.net/wiki/pages/589825",
+    "source_url": "https://qa.example.invalid/wiki/pages/589825",
     "source_ref_format": "confluence:589825@v2#<REQ-ID>"
   },
   "target": {

@@ -6,7 +6,7 @@
 |---|---|
 | run_id | `run-20261213T220113Z-589825` |
 | source_ref | `confluence:589825@v2` |
-| source_url | https://dmitrylitvinovich.atlassian.net/wiki/pages/589825 |
+| source_url | https://qa.example.invalid/wiki/pages/589825 |
 | page_id | 589825 |
 | source version | 2 (snapshotToken `v:2`) |
 | document_status | Draft (статус в теле документа) |

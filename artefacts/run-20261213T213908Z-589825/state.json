@@ -16,7 +16,7 @@
   },
   "source": {
     "system": "confluence",
-    "site": "https://dmitrylitvinovich.atlassian.net",
+    "site": "https://qa.example.invalid",
     "page_id": "589825",
     "space_id": "229378",
     "title": "Требования к личному кабинету пользователя интернет-магазина: функционал, фильтрация заказов, редактирование профиля.",
@@ -277,7 +277,7 @@
       "payload_hash": "a4b946f6e067a1acd42f820d39028535c65a3814b84195967ff12d74b39d032a",
       "status": "succeeded",
       "external_id": "KAN-7",
-      "external_url": "https://dmitrylitvinovich.atlassian.net/browse/KAN-7",
+      "external_url": "https://qa.example.invalid/browse/KAN-7",
       "read_back": "getJiraIssue: summary и labels совпадают",
       "completed_at": "2026-12-13T18:47:34Z"
     },
@@ -294,7 +294,7 @@
       "payload_hash": "37cc4c137de5781ebb0930f06924030f6bd4a98f7d202a3f2a6320e31bc32728",
       "status": "succeeded",
       "external_id": "KAN-8",
-      "external_url": "https://dmitrylitvinovich.atlassian.net/browse/KAN-8",
+      "external_url": "https://qa.example.invalid/browse/KAN-8",
       "read_back": "getJiraIssue: summary и labels совпадают",
       "completed_at": "2026-12-13T18:47:34Z"
     },
@@ -311,7 +311,7 @@
       "payload_hash": "6295c59478485d0c7d2e3f7521dc3d993158e01d9d647cff48ec3a12bb896e8e",
       "status": "succeeded",
       "external_id": "KAN-9",
-      "external_url": "https://dmitrylitvinovich.atlassian.net/browse/KAN-9",
+      "external_url": "https://qa.example.invalid/browse/KAN-9",
       "read_back": "getJiraIssue: summary и labels совпадают",
       "completed_at": "2026-12-13T18:47:34Z"
     },
@@ -328,7 +328,7 @@
       "payload_hash": "ce04c9feefc45cc268c4fb02d21df24fa4bd52e86a4cf5009f0de10c5a474289",
       "status": "succeeded",
       "external_id": "KAN-10",
-      "external_url": "https://dmitrylitvinovich.atlassian.net/browse/KAN-10",
+      "external_url": "https://qa.example.invalid/browse/KAN-10",
       "read_back": "getJiraIssue: summary и labels совпадают",
       "completed_at": "2026-12-13T18:47:34Z"
     },
@@ -345,7 +345,7 @@
       "payload_hash": "65c2a1059c3ed913fbdb294b5ca3ed61ec6bdd02a22838d6172d2bad81bd3834",
       "status": "succeeded",
       "external_id": "KAN-11",
-      "external_url": "https://dmitrylitvinovich.atlassian.net/browse/KAN-11",
+      "external_url": "https://qa.example.invalid/browse/KAN-11",
       "read_back": "getJiraIssue: summary и labels совпадают",
       "completed_at": "2026-12-13T18:47:34Z"
     },

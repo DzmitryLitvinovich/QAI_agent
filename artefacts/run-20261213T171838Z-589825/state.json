@@ -7,7 +7,7 @@
   "stage": "done",
   "source": {
     "system": "confluence",
-    "site": "https://dmitrylitvinovich.atlassian.net",
+    "site": "https://qa.example.invalid",
     "page_id": "589825",
     "space_id": "229378",
     "title": "Требования к личному кабинету пользователя интернет-магазина: функционал, фильтрация заказов, редактирование профиля.",

@@ -8,7 +8,7 @@
 | Source system | Confluence |
 | page_id | 589825 |
 | Title | Требования к личному кабинету пользователя интернет-магазина: функционал, фильтрация заказов, редактирование профиля. |
-| URL | https://dmitrylitvinovich.atlassian.net/wiki/spaces/229378/pages/589825 |
+| URL | https://qa.example.invalid/wiki/spaces/229378/pages/589825 |
 | space_id | 229378 |
 | page_version | 1 |
 | version_created | 2026-12-12T13:32:23.535Z |

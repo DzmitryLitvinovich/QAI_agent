@@ -4,7 +4,7 @@
   "source_ref": {
     "type": "confluence_page",
     "page_id": "589825",
-    "url": "https://dmitrylitvinovich.atlassian.net/wiki/spaces/~5dc7f89237249a0c692fcf7f/pages/589825",
+    "url": "https://qa.example.invalid/wiki/spaces/~5dc7f89237249a0c692fcf7f/pages/589825",
     "version": 1
   },
   "target_tracker": {
@@ -217,12 +217,12 @@
     "project_key": "KAN",
     "project_name": "TestAI",
     "issues": [
-      { "local_id": "TASK-1", "key": "KAN-1", "id": "10000", "type": "История", "summary": "Просмотр списка заказов в разделе «Мои заказы»", "url": "https://dmitrylitvinovich.atlassian.net/browse/KAN-1", "readback_verified": true },
-      { "local_id": "TASK-2", "key": "KAN-2", "id": "10001", "type": "История", "summary": "Фильтрация списка заказов по статусу", "url": "https://dmitrylitvinovich.atlassian.net/browse/KAN-2", "readback_verified": true },
-      { "local_id": "TASK-3", "key": "KAN-3", "id": "10002", "type": "История", "summary": "Управление подпиской на email-рассылку в личном кабинете", "url": "https://dmitrylitvinovich.atlassian.net/browse/KAN-3", "readback_verified": true },
-      { "local_id": "TASK-4", "key": "KAN-4", "id": "10003", "type": "История", "summary": "Смена пароля в разделе «Безопасность»", "url": "https://dmitrylitvinovich.atlassian.net/browse/KAN-4", "readback_verified": true },
-      { "local_id": "TASK-5", "key": "KAN-5", "id": "10004", "type": "Задача", "summary": "Email-уведомление пользователя при изменении статуса заказа", "url": "https://dmitrylitvinovich.atlassian.net/browse/KAN-5", "readback_verified": true },
-      { "local_id": "TASK-6", "key": "KAN-6", "id": "10005", "type": "Задача", "summary": "Блокировка аккаунта на 15 минут после 5 неудачных попыток входа", "url": "https://dmitrylitvinovich.atlassian.net/browse/KAN-6", "readback_verified": true }
+      { "local_id": "TASK-1", "key": "KAN-1", "id": "10000", "type": "История", "summary": "Просмотр списка заказов в разделе «Мои заказы»", "url": "https://qa.example.invalid/browse/KAN-1", "readback_verified": true },
+      { "local_id": "TASK-2", "key": "KAN-2", "id": "10001", "type": "История", "summary": "Фильтрация списка заказов по статусу", "url": "https://qa.example.invalid/browse/KAN-2", "readback_verified": true },
+      { "local_id": "TASK-3", "key": "KAN-3", "id": "10002", "type": "История", "summary": "Управление подпиской на email-рассылку в личном кабинете", "url": "https://qa.example.invalid/browse/KAN-3", "readback_verified": true },
+      { "local_id": "TASK-4", "key": "KAN-4", "id": "10003", "type": "История", "summary": "Смена пароля в разделе «Безопасность»", "url": "https://qa.example.invalid/browse/KAN-4", "readback_verified": true },
+      { "local_id": "TASK-5", "key": "KAN-5", "id": "10004", "type": "Задача", "summary": "Email-уведомление пользователя при изменении статуса заказа", "url": "https://qa.example.invalid/browse/KAN-5", "readback_verified": true },
+      { "local_id": "TASK-6", "key": "KAN-6", "id": "10005", "type": "Задача", "summary": "Блокировка аккаунта на 15 минут после 5 неудачных попыток входа", "url": "https://qa.example.invalid/browse/KAN-6", "readback_verified": true }
     ],
     "duplicates_skipped": [],
     "readback_check": "searchJiraIssuesUsingJql вернул 6 задач с совпадающими summary и issuetype; getJiraIssue подтвердил labels (LK, REQ-n) и наличие критериев приёмки в описании"

@@ -2,7 +2,7 @@
 
 **Дата:** 2026-12-13
 **Статус:** завершён (все Quality Gates пройдены; 5 требований остаются заблокированными до ответа Product Owner)
-**Источник требований:** Confluence, стр. 589825 — https://dmitrylitvinovich.atlassian.net/wiki/spaces/~5dc7f89237249a0c692fcf7f/pages/589825 (версия 1, Draft, 2026-12-12)
+**Источник требований:** Confluence, стр. 589825 — https://qa.example.invalid/wiki/spaces/~5dc7f89237249a0c692fcf7f/pages/589825 (версия 1, Draft, 2026-12-12)
 **Целевые системы:** Jira KAN (TestAI, вместо недоступного SCRUM — подтверждено пользователем), Qase TESTAI
 
 ---
@@ -33,12 +33,12 @@
 
 | ID | Задача | Тип | REQ | Ссылка |
 | --- | --- | --- | --- | --- |
-| KAN-1 | Просмотр списка заказов в разделе «Мои заказы» | История | REQ-001 | https://dmitrylitvinovich.atlassian.net/browse/KAN-1 |
-| KAN-2 | Фильтрация списка заказов по статусу | История | REQ-002 | https://dmitrylitvinovich.atlassian.net/browse/KAN-2 |
-| KAN-3 | Управление подпиской на email-рассылку в личном кабинете | История | REQ-004 | https://dmitrylitvinovich.atlassian.net/browse/KAN-3 |
-| KAN-4 | Смена пароля в разделе «Безопасность» | История | REQ-005 | https://dmitrylitvinovich.atlassian.net/browse/KAN-4 |
-| KAN-5 | Email-уведомление пользователя при изменении статуса заказа | Задача | REQ-007 | https://dmitrylitvinovich.atlassian.net/browse/KAN-5 |
-| KAN-6 | Блокировка аккаунта на 15 минут после 5 неудачных попыток входа | Задача | REQ-009 | https://dmitrylitvinovich.atlassian.net/browse/KAN-6 |
+| KAN-1 | Просмотр списка заказов в разделе «Мои заказы» | История | REQ-001 | https://qa.example.invalid/browse/KAN-1 |
+| KAN-2 | Фильтрация списка заказов по статусу | История | REQ-002 | https://qa.example.invalid/browse/KAN-2 |
+| KAN-3 | Управление подпиской на email-рассылку в личном кабинете | История | REQ-004 | https://qa.example.invalid/browse/KAN-3 |
+| KAN-4 | Смена пароля в разделе «Безопасность» | История | REQ-005 | https://qa.example.invalid/browse/KAN-4 |
+| KAN-5 | Email-уведомление пользователя при изменении статуса заказа | Задача | REQ-007 | https://qa.example.invalid/browse/KAN-5 |
+| KAN-6 | Блокировка аккаунта на 15 минут после 5 неудачных попыток входа | Задача | REQ-009 | https://qa.example.invalid/browse/KAN-6 |
 
 У всех задач есть описание с критериями приёмки, scope и ссылкой на источник; метки `LK` и `REQ-n`.
 

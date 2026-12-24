@@ -22,7 +22,7 @@ QAI_agent/
 ├── AGENTS.md
 ├── README.md
 ├── opencode.json
-├── .env
+├── .env.example
 ├── .gitignore
 ├── .opencode/
 │   ├── agents/
@@ -112,3 +112,15 @@ Qase project code: <QASE_CODE>.
 Это правила и контракты поведения агентов. Их реальное выполнение зависит от подключённых MCP-инструментов и должно быть проверено в окружении запуска. Предварительный поиск и ledger не гарантируют строгую exactly-once семантику, если целевая API не поддерживает idempotency key или уникальные ограничения.
 
 Документация OpenCode: https://opencode.ai/docs/
+
+## 8. Безопасность и настройка окружения
+
+В PowerShell из корня проекта создай локальный файл, если его ещё нет.
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+Заполни свои значения в `.env` или передай их через переменные окружения процесса. Для Confluence укажи базовый URL без `/wiki`. Не публикуй заполненный файл.
+
+При push и pull request GitHub Actions запускает Gitleaks для поиска секретов в истории Git. Если подключён локальный хук `pre-commit`, Gitleaks также проверяет подготовленные изменения перед коммитом.

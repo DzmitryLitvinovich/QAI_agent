@@ -2,10 +2,10 @@
   "run_id": "run-20261213T171838Z-589825",
   "source": {
     "system": "Confluence",
-    "site": "https://dmitrylitvinovich.atlassian.net",
+    "site": "https://qa.example.invalid",
     "page_id": 589825,
     "space_id": 229378,
-    "url": "https://dmitrylitvinovich.atlassian.net/wiki/spaces/229378/pages/589825",
+    "url": "https://qa.example.invalid/wiki/spaces/229378/pages/589825",
     "version": 1,
     "version_created_at": "2026-12-12T13:32:23.535Z",
     "page_status": "current",

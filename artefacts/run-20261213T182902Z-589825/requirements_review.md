@@ -7,12 +7,12 @@
 | run_id | run-20261213T182902Z-589825 |
 | source_system | confluence |
 | source_ref | `confluence:589825@v2` |
-| source_url | https://dmitrylitvinovich.atlassian.net/wiki/pages/589825 |
+| source_url | https://qa.example.invalid/wiki/pages/589825 |
 | page_id | 589825 |
 | source version | 2 (snapshotToken `v:2`) |
 | document status | Draft (в теле документа) |
 | reviewed_input | `artefacts/run-20261213T182902Z-589825/requirements.md` |
-| source_copy | `artefacts/run-20261213T182902Z-589825/source_page.md` |
+| source_copy | исключена из публикации |
 | reviewed_at | 2026-12-13T18:29:02Z |
 | reviewer pass | Executor + независимый Critic (один проход) |
 

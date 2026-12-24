@@ -6,7 +6,7 @@
 |---|---|
 | source_system | confluence |
 | source_ref | `confluence:589825@v2` |
-| source_url | https://dmitrylitvinovich.atlassian.net/wiki/pages/589825 |
+| source_url | https://qa.example.invalid/wiki/pages/589825 |
 | page_id | 589825 |
 | space_id | 229378 |
 | title | Требования к личному кабинету пользователя интернет-магазина: функционал, фильтрация заказов, редактирование профиля. |
