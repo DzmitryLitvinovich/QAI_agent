@@ -2,3 +2,7 @@
 .env
 .env.*
 !.env.example
+# Python cache and raw evaluation logs
+__pycache__/
+*.py[cod]
+/evals/results/runs/
