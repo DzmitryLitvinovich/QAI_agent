@@ -1,4 +1,44 @@
+import { execFile } from "node:child_process"
+import { fileURLToPath } from "node:url"
 import { Plugin } from "@opencode/plugin"
+
+const checker = fileURLToPath(new URL("../../guardrails/security_check.py", import.meta.url))
+const blocked = JSON.stringify({ status: "BLOCKED", content: null, findings: ["CHECK_FAILED"] })
+
+async function checkedPage(response: Response, pageId: string): Promise<string> {
+    if (!response.ok || !response.body) return blocked
+    const reader = response.body.getReader()
+    const chunks: Uint8Array[] = []
+    let size = 0
+    while (true) {
+        const { done, value } = await reader.read()
+        if (done) break
+        size += value.byteLength
+        if (size > 4_000_000) {
+            await reader.cancel()
+            return blocked
+        }
+        chunks.push(value)
+    }
+    return new Promise((resolve) => {
+        const child = execFile("python", ["-I", checker, pageId],
+            { timeout: 15000, windowsHide: true, maxBuffer: 32_000_000, encoding: "utf8" },
+            (error, stdout) => {
+                if (error) return resolve(blocked)
+                try {
+                    const result = JSON.parse(stdout)
+                    if (result.status === "BLOCKED" && result.content === null) return resolve(stdout)
+                    if (["PASS", "MASKED"].includes(result.status) && result.id === pageId &&
+                        typeof result.content === "string" && result.content.trim() &&
+                        Number.isInteger(result.version)) return resolve(stdout)
+                } catch { /* Не возвращаем исходный ответ при ошибке проверки. */ }
+                resolve(blocked)
+            })
+        if (!child.stdin) return resolve(blocked)
+        child.stdin.on("error", () => resolve(blocked))
+        child.stdin.end(Buffer.concat(chunks))
+    })
+}
 
 function confluenceEnv() {
     const baseUrl = process.env.CONFLUENCE_URL?.replace(/\/+$/, "")
@@ -24,11 +64,11 @@ export default Plugin.define({
         await ctx.tool.transform((editor) => {
             editor.add({
                 name: "confluence_get_page",
-                description: "Получить страницу Confluence по pageId",
+                description: "Gate 0: получить проверенный текст Confluence, id, version, status и findings. BLOCKED останавливает запуск.",
                 input: {
                     type: "object",
                     properties: {
-                        pageId: { type: "string", minLength: 1 }
+                        pageId: { type: "string", pattern: "^[0-9]+$" }
                     },
                     required: ["pageId"],
                     additionalProperties: false
@@ -36,12 +76,14 @@ export default Plugin.define({
                 options: { codemode: true },
                 execute: async (input, context) => {
                     const { pageId } = input as { pageId: string }
+                    if (!/^[0-9]+$/.test(pageId)) return { content: blocked }
                     const { baseUrl, auth } = confluenceEnv()
 
                     const response = await fetch(
                         `${baseUrl}/wiki/api/v2/pages/${encodeURIComponent(pageId)}?body-format=storage`,
                         {
                             method: "GET",
+                            redirect: "error",
                             headers: {
                                 Authorization: `Basic ${auth}`,
                                 Accept: "application/json"
@@ -50,13 +92,7 @@ export default Plugin.define({
                         }
                     )
 
-                    if (!response.ok) {
-                        throw new Error(
-                            `Confluence API error: ${response.status} ${response.statusText}`
-                        )
-                    }
-
-                    return { content: JSON.stringify(await response.json()) }
+                    return { content: await checkedPage(response, pageId).catch(() => blocked) }
                 }
             })
         })

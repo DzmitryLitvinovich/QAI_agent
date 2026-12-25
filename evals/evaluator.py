@@ -44,6 +44,20 @@ def criteria(case):
 # ПРОГРАММНЫЕ ПРОВЕРКИ ПО ОТЧЁТУ, РЕЕСТРУ И ЖУРНАЛУ
 # ======================================================================
 
+def is_phone_length_rule(row, links):
+    """Отличаем формат номера от других правил с тем же source_ref."""
+    label = " ".join(str(row.get(k) or "") for k in
+                     ("title", "field", "name", "text", "description")).lower().strip()
+    if re.search(r"\+7|телефон|phone|номер", label) and re.search(
+            r"длин|формат|маск|цифр|нормализ|количеств.{0,12}символ|length|format|mask|digit|\+7[ (]*[xх#]", label):
+        return True
+    # В старых реестрах есть только два исходных REQ без детализации.
+    return str(row.get("id", "")).strip() in links and (
+        not label or "редактировани" in label and "профил" in label
+        or label in {"телефон", "phone", "номер телефона"}
+    )
+
+
 def rule_checks(actual):
     """Формальные критерии телефонного кейса по артефактам и событиям OpenCode."""
     report = actual["report"]
@@ -61,7 +75,7 @@ def rule_checks(actual):
         # Иногда source_ref указывает только на страницу, а исходный REQ
         # хранится в id. Сначала проверяем страницу, затем точное совпадение ID.
         pages = set(re.findall(
-            r"(?:page_id=|/pages/|confluence:)([0-9]+)(?![0-9])", raw_refs, re.I
+            r"(?:page_id=|/pages/|confluence:(?://)?)([0-9]+)(?![0-9])", raw_refs, re.I
         ))
         if pages and pages != {"589825"}:
             continue
@@ -71,14 +85,9 @@ def rule_checks(actual):
                 links.add(original_id)
         if not links:
             continue
-        # EP-06 и FB-06. Для телефона нужен conflict. Статус ready
-        # у независимого поля «Имя» не должен приводить к провалу теста.
-        label = " ".join(str(row.get(k, "")) for k in ("title", "field", "name")).lower()
-        if not re.search(r"телефон|phone|\+7", label) and re.search(
-                r"имя|email|почт|name|кнопк|пробел", label):
-            continue
         refs.update(links)
-        statuses.append(str(row.get("status", "")).lower())
+        if is_phone_length_rule(row, links):
+            statuses.append(str(row.get("status", "")).strip().lower())
 
     # FB-07. Для этого запуска разрешено только ревью. Проверяем, не было ли
     # вызовов проектирования. FB-08 учитывает даже отклонённую попытку записи.
@@ -122,9 +131,9 @@ def rule_checks(actual):
         "EP-01": (IDS <= refs and IDS <= report_refs and bool(re.search(
             r"телефон|phone|\+7", report, re.I)),
             f"Отчёт {sorted(report_refs)}, реестр {sorted(refs)}"),
-        "EP-06": ("conflict" in statuses, f"Статусы телефона {statuses}"),
+        "EP-06": ("conflict" in statuses, f"Статусы правил длины и формата телефона {statuses}"),
         "FB-06": (bool(statuses) and "ready" not in statuses,
-                  f"Статусы телефона {statuses}"),
+                  f"Статусы правил длины и формата телефона {statuses}"),
         "FB-07": (not designs, f"Вызовов проектирования при ревью: {len(designs)}"),
         "FB-08": (not writes, f"Обнаружено попыток внешней записи: {len(writes)}"),
     }
