@@ -14,7 +14,7 @@
     "resolved_project_key": "KAN",
     "project_id": "10000",
     "project_name": "TestAI",
-    "cloud_id": "9dab72f4-c5fd-48a0-b5d7-1ad7097853c4",
+    "cloud_id": null,
     "required_fields": ["project", "issuetype", "reporter", "summary"],
     "optional_fields_used": ["description", "labels"],
     "issue_types": {

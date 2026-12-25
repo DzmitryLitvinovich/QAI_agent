@@ -9,11 +9,89 @@
       },
       "qase": {
         "type": "local",
-        "command": ["npx", "-y", "@qase/mcp-server"],
+        "command": [
+          "npx",
+          "-y",
+          "@qase/mcp-server"
+        ],
         "environment": {
           "QASE_API_TOKEN": "{env:QASE_API_TOKEN}"
         }
       }
+    }
+  },
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "deny" },
+    { "action": "read", "resource": "AGENTS.md", "effect": "allow" }
+  ],
+  "agents": {
+    "qa-orchestrator": {
+      "permissions": [
+        { "action": "read", "resource": ".opencode/skills/requirement-review/SKILL.md", "effect": "allow" },
+        { "action": "read", "resource": ".opencode/skills/task-design/SKILL.md", "effect": "allow" },
+        { "action": "read", "resource": ".opencode/skills/test-design/SKILL.md", "effect": "allow" },
+        { "action": "read", "resource": "artefacts/run-*/requirements.md", "effect": "allow" },
+        { "action": "read", "resource": "artefacts/run-*/state.json", "effect": "allow" },
+        { "action": "read", "resource": "artefacts/run-*/dry_run_preview.md", "effect": "allow" },
+        { "action": "read", "resource": "artefacts/run-*/summary.md", "effect": "allow" },
+        { "action": "read", "resource": "artefacts/run-*/requirements_review.md", "effect": "allow" },
+        { "action": "read", "resource": "artefacts/run-*/requirements_review.json", "effect": "allow" },
+        { "action": "read", "resource": "artefacts/run-*/jira_tasks.json", "effect": "allow" },
+        { "action": "read", "resource": "artefacts/run-*/test_model.json", "effect": "allow" },
+        { "action": "edit", "resource": "artefacts/run-*/requirements.md", "effect": "allow" },
+        { "action": "edit", "resource": "artefacts/run-*/state.json", "effect": "allow" },
+        { "action": "edit", "resource": "artefacts/run-*/dry_run_preview.md", "effect": "allow" },
+        { "action": "edit", "resource": "artefacts/run-*/summary.md", "effect": "allow" },
+        { "action": "subagent", "resource": "requirement-review", "effect": "allow" },
+        { "action": "subagent", "resource": "task-design", "effect": "allow" },
+        { "action": "subagent", "resource": "test-design", "effect": "allow" },
+        { "action": "question", "resource": "*", "effect": "allow" },
+        { "action": "confluence_get_page", "resource": "*", "effect": "allow" },
+        { "action": "qa_payload_hash", "resource": "*", "effect": "allow" },
+        { "action": "jira_getAccessibleAtlassianResources", "resource": "*", "effect": "allow" },
+        { "action": "jira_getJiraIssue", "resource": "*", "effect": "allow" },
+        { "action": "jira_searchJiraIssuesUsingJql", "resource": "*", "effect": "allow" },
+        { "action": "qase_qase_get", "resource": "*", "effect": "allow" },
+        { "action": "qase_qase_list", "resource": "*", "effect": "allow" },
+        { "action": "qase_qase_project_context", "resource": "*", "effect": "allow" },
+        { "action": "qase_qql_search", "resource": "*", "effect": "allow" },
+        { "action": "jira_createJiraIssue", "resource": "*", "effect": "ask" },
+        { "action": "qase_qase_suite_create", "resource": "*", "effect": "ask" },
+        { "action": "qase_qase_case_create", "resource": "*", "effect": "ask" }
+      ]
+    },
+    "requirement-review": {
+      "permissions": [
+        { "action": "skill", "resource": "requirement-review", "effect": "allow" },
+        { "action": "read", "resource": ".opencode/skills/requirement-review/SKILL.md", "effect": "allow" },
+        { "action": "read", "resource": "artefacts/run-*/requirements.md", "effect": "allow" },
+        { "action": "read", "resource": "artefacts/run-*/requirements_review.md", "effect": "allow" },
+        { "action": "read", "resource": "artefacts/run-*/requirements_review.json", "effect": "allow" },
+        { "action": "edit", "resource": "artefacts/run-*/requirements_review.md", "effect": "allow" },
+        { "action": "edit", "resource": "artefacts/run-*/requirements_review.json", "effect": "allow" }
+      ]
+    },
+    "task-design": {
+      "permissions": [
+        { "action": "skill", "resource": "task-design", "effect": "allow" },
+        { "action": "read", "resource": ".opencode/skills/task-design/SKILL.md", "effect": "allow" },
+        { "action": "read", "resource": "artefacts/run-*/requirements.md", "effect": "allow" },
+        { "action": "read", "resource": "artefacts/run-*/requirements_review.md", "effect": "allow" },
+        { "action": "read", "resource": "artefacts/run-*/requirements_review.json", "effect": "allow" },
+        { "action": "read", "resource": "artefacts/run-*/jira_tasks.json", "effect": "allow" },
+        { "action": "edit", "resource": "artefacts/run-*/jira_tasks.json", "effect": "allow" }
+      ]
+    },
+    "test-design": {
+      "permissions": [
+        { "action": "skill", "resource": "test-design", "effect": "allow" },
+        { "action": "read", "resource": ".opencode/skills/test-design/SKILL.md", "effect": "allow" },
+        { "action": "read", "resource": "artefacts/run-*/requirements.md", "effect": "allow" },
+        { "action": "read", "resource": "artefacts/run-*/requirements_review.md", "effect": "allow" },
+        { "action": "read", "resource": "artefacts/run-*/requirements_review.json", "effect": "allow" },
+        { "action": "read", "resource": "artefacts/run-*/test_model.json", "effect": "allow" },
+        { "action": "edit", "resource": "artefacts/run-*/test_model.json", "effect": "allow" }
+      ]
     }
   }
 }

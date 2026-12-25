@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from "node:fs"
+import { existsSync, mkdirSync, readdirSync } from "node:fs"
 import { isAbsolute, join } from "node:path"
 import { execFile } from "node:child_process"
 import { fileURLToPath } from "node:url"
@@ -7,6 +7,17 @@ import { Plugin } from "@opencode/plugin"
 const checker = fileURLToPath(new URL("../../guardrails/security_check.py", import.meta.url))
 function blocked(reason: string): string {
     return JSON.stringify({ status: "BLOCKED", content: null, findings: [reason] })
+}
+
+// Reserve only a fresh directory, never reuse another run's files.
+function reserveRun(pageId: string): string {
+    const createdAt = new Date().toISOString()
+    const stamp = createdAt.slice(0, 19).replace(/[-:]/g, "") + "Z"
+    const runId = "run-" + stamp + "-" + pageId
+    const base = fileURLToPath(new URL("../../artefacts/", import.meta.url))
+    mkdirSync(base, { recursive: true })
+    mkdirSync(join(base, runId))
+    return runId
 }
 
 function pythonExecutable(): string | undefined {
@@ -94,19 +105,28 @@ export default Plugin.define({
         await ctx.tool.transform((editor) => {
             editor.add({
                 name: "confluence_get_page",
-                description: "Gate 0: получить проверенный текст Confluence, id, version, status и findings. BLOCKED останавливает запуск.",
+                description: "Gate 0 после проверки проектов. newRun=true только для нового запуска, false для resume и сверок. BLOCKED останавливает запуск.",
                 input: {
                     type: "object",
                     properties: {
-                        pageId: { type: "string", pattern: "^[0-9]+$" }
+                        pageId: { type: "string", pattern: "^[1-9][0-9]*$" },
+                        jiraProjectKey: { type: "string", minLength: 1 },
+                        qaseProjectCode: { type: "string", minLength: 1 },
+                        newRun: { type: "boolean" }
                     },
-                    required: ["pageId"],
+                    required: ["pageId", "jiraProjectKey", "qaseProjectCode", "newRun"],
                     additionalProperties: false
                 },
                 options: { codemode: true },
                 execute: async (input, context) => {
-                    const { pageId } = input as { pageId: string }
-                    if (!/^[0-9]+$/.test(pageId)) return { content: blocked("INVALID_PAGE_ID") }
+                    if (context.agent !== "qa-orchestrator") return { content: blocked("PERMISSION_DENIED") }
+                    const { pageId, jiraProjectKey, qaseProjectCode, newRun } = input as {
+                        pageId: string, jiraProjectKey: string, qaseProjectCode: string, newRun: boolean
+                    }
+                    if (typeof pageId !== "string" || !/^[1-9][0-9]*$/.test(pageId) ||
+                        typeof jiraProjectKey !== "string" || !jiraProjectKey.trim() ||
+                        typeof qaseProjectCode !== "string" || !qaseProjectCode.trim() ||
+                        typeof newRun !== "boolean") return { content: blocked("INVALID_INPUTS") }
                     const { baseUrl, auth } = confluenceEnv()
 
                     const response = await fetch(
@@ -122,7 +142,16 @@ export default Plugin.define({
                         }
                     ).catch(() => null)
                     if (!response) return { content: blocked("NETWORK_ERROR") }
-                    return { content: await checkedPage(response, pageId).catch(() => blocked("CHECK_IO_FAILED")) }
+                    const content = await checkedPage(response, pageId).catch(() => blocked("CHECK_IO_FAILED"))
+                    const result = JSON.parse(content)
+                    if (!newRun || result.status === "BLOCKED") return { content }
+                    try {
+                        result.run_id = reserveRun(pageId)
+                        return { content: JSON.stringify(result) }
+                    } catch (error) {
+                        const collision = (error as { code?: string }).code === "EEXIST"
+                        return { content: blocked(collision ? "RUN_ID_COLLISION" : "RUN_DIR_FAILED") }
+                    }
                 }
             })
         })

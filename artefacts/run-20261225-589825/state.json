@@ -1,0 +1,100 @@
+{
+  "run_id": "run-20261225-589825",
+  "status": "blocked",
+  "created_at": "2026-12-25",
+  "rerun_of": null,
+  "source": {
+    "system": "confluence",
+    "page_id": "589825",
+    "page_title": "Требования: Личный кабинет пользователя (REQ-LK-001)",
+    "version": 2,
+    "space": "QA / Requirements",
+    "source_ref": "confluence:589825@v2",
+    "gate0": {
+      "status": "PASS",
+      "result": "MASKED",
+      "findings": ["PASSWORD"],
+      "note": "Секрет в источнике замаскирован; в артефакты не перенесён, не используется."
+    }
+  },
+  "targets": {
+    "jira": {
+      "cloud_id": null,
+      "site": "qa.example.invalid",
+      "project_key": "KAN",
+      "project_name": "TestAI"
+    },
+    "qase": {
+      "project_code": "TESTAI",
+      "project_name": "testAi"
+    }
+  },
+  "inputs_resolution": {
+    "requested_by_user": { "jira_project_key": "LK", "qase_project_code": "LK" },
+    "validated": false,
+    "note": "Ключ LK не существует ни в Jira, ни в Qase. Пользователь подтвердил целевые проекты KAN (Jira) и TESTAI (Qase)."
+  },
+  "gates": {
+    "gate0_security": "PASS",
+    "gate1_requirements": "FAIL",
+    "gate2_task_design": "not_started",
+    "gate3_test_design": "not_started",
+    "gate4_external_write": "not_started",
+    "gate5_final": "not_started"
+  },
+  "gate1_decision": {
+    "result": "FAIL",
+    "decided_at": "2026-12-25",
+    "review_source": "artefacts/run-20261225-589825/requirements_review.json",
+    "report_completeness": "PASS — 26/26 REQ имеют тип, критичность и статус; у всех 13 проблем есть id, severity, затронутые REQ и вопрос",
+    "ready_count": 13,
+    "not_ready_count": 13,
+    "blocking_problems": ["PRB-001"],
+    "blocking_reason": "Нерешённое противоречие в условиях доступа к экспорту CSV (REQ-008 vs REQ-010). Решение PO в разделе 6.5 сформулировано как рекомендация и не изменяет текст REQ-010 в v2. Вопрос прав доступа без ответа — проектирование и запись недопустимы.",
+    "excluded_from_design": [
+      "REQ-001.1", "REQ-003", "REQ-003.1", "REQ-004", "REQ-005", "REQ-006",
+      "REQ-008", "REQ-008.1", "REQ-009.1", "REQ-010", "REQ-011.1", "REQ-012", "REQ-013"
+    ],
+    "ready_but_blocked": [
+      "REQ-001", "REQ-002", "REQ-002.1", "REQ-004.1", "REQ-005.1", "REQ-006.1",
+      "REQ-007", "REQ-007.1", "REQ-009", "REQ-011", "REQ-014", "REQ-015", "REQ-016"
+    ]
+  },
+  "artefacts": {
+    "requirements.md": "created",
+    "requirements_review.md": "created",
+    "requirements_review.json": "created",
+    "jira_tasks.json": null,
+    "test_model.json": null,
+    "dry_run_preview.md": null,
+    "summary.md": null
+  },
+  "approvals": [],
+  "operations": [],
+  "external_results": { "jira": [], "qase": [] },
+  "blockers": [
+    {
+      "problem_id": "PRB-001",
+      "severity": "critical",
+      "type": "conflict",
+      "affected_requirements": ["REQ-008", "REQ-010", "REQ-012"],
+      "question": "Какое условие доступа к экспорту CSV окончательное — экспорт отключён без подтверждённого email (REQ-008) или доступен всем авторизованным без ограничений (REQ-010) — и будет ли REQ-010 исправлен в новой версии источника?",
+      "resolution_required": "Исправление формулировки в источнике + повторное ревью в новом запуске с rerun_of",
+      "status": "open"
+    }
+  ],
+  "secondary_questions_blocking_scoped_requirements": [
+    { "problem_id": "PRB-003", "severity": "major", "affected_requirements": ["REQ-003", "REQ-003.1"], "topic": "10 или 11 цифр в номере телефона" },
+    { "problem_id": "PRB-005", "severity": "major", "affected_requirements": ["REQ-012"], "topic": "поведение при истёкшей ссылке подтверждения email" },
+    { "problem_id": "PRB-002", "severity": "major", "affected_requirements": ["REQ-006"], "topic": "утверждение критерия REQ-006.1 вместо «быстро»" }
+  ],
+  "failed_stage": "gate1_requirements",
+  "stopped_actions": [
+    "task-design не запускался",
+    "test-design не запускался",
+    "dry_run_preview.md не создавался",
+    "разрешение на запись в Jira (KAN) и Qase (TESTAI) не запрашивалось",
+    "внешние операции не выполнялись"
+  ],
+  "next_action": "Получить решение PO по PRB-001 и обновлённую версию страницы Confluence; затем новый запуск (rerun_of: run-20261225-589825) с повторным Gate 0 и повторным ревью требований."
+}

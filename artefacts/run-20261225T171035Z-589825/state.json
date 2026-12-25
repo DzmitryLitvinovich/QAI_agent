@@ -1,0 +1,106 @@
+{
+  "run_id": "run-20261225T171035Z-589825",
+  "status": "blocked",
+  "created_utc": "2026-12-25T17:10:35Z",
+  "updated_utc": "2026-12-25T17:14:00Z",
+  "rerun_of": null,
+  "source": {
+    "system": "confluence",
+    "page_id": "589825",
+    "version": 2,
+    "gate0": {
+      "status": "PASS",
+      "plugin_status": "MASKED",
+      "id_match": true,
+      "version_positive": true,
+      "content_non_empty": true,
+      "findings": [
+        "PASSWORD"
+      ],
+      "note": "Masked secret present in source; not copied into artefacts."
+    }
+  },
+  "projects": {
+    "jira": {
+      "key": "KAN",
+      "name": "TestAI",
+      "cloud_id": null,
+      "read_access_verified": true,
+      "write_access_verified": false
+    },
+    "qase": {
+      "code": "TESTAI",
+      "name": "testAi",
+      "read_access_verified": true,
+      "existing_suites": 9,
+      "existing_cases": 40,
+      "write_access_verified": false
+    }
+  },
+  "gates": {
+    "gate0_security": "PASS",
+    "gate1_requirements": "FAIL",
+    "gate2_task_design": "not_started",
+    "gate3_test_design": "not_started",
+    "gate4_external_write": "not_started",
+    "gate5_final": "not_started"
+  },
+  "gate1_decision": {
+    "verdict": "FAIL",
+    "reviewed_at_utc": "2026-12-25T17:14:00Z",
+    "reason": "2 нерешённых блокера в requirements_review.json (REV-001, REV-003)",
+    "blockers": [
+      {
+        "id": "REV-001",
+        "type": "conflict",
+        "req_ids": ["REQ-008", "REQ-010", "AC-MVP"],
+        "summary": "Взаимоисключающие условия доступа к экспорту CSV: REQ-008 — только с подтверждённым email, REQ-010 — всем авторизованным. Решения PO в источнике нет, AC-MVP ссылается на незафиксированное решение.",
+        "question": "Какое условие доступа к экспорту действует в MVP и где зафиксировано решение PO?"
+      },
+      {
+        "id": "REV-003",
+        "type": "conflict",
+        "req_ids": ["REQ-003", "REQ-003.1"],
+        "summary": "REQ-003 требует 11 цифр после +7, маска REQ-003.1 и запись +7XXXXXXXXXX содержат 10 цифр после +7. Валидация обязательного поля телефона не определена.",
+        "question": "Сколько цифр после +7 в номере телефона: 10 или 11?"
+      }
+    ],
+    "requirements_ready": [
+      "REQ-001",
+      "REQ-002",
+      "REQ-002.1",
+      "REQ-004.1",
+      "REQ-005",
+      "REQ-009.1",
+      "REQ-011",
+      "REQ-016"
+    ],
+    "requirements_not_ready": 19,
+    "design_and_write_allowed": false,
+    "ready_subset_started": false
+  },
+  "failed_stage": "gate1_requirements",
+  "failed_operation_id": null,
+  "retryable": false,
+  "blocked_reason": "Неразрешённые блокеры REV-001 и REV-003; требуется исправление требований в источнике и повторное ревью в новом запуске с rerun_of.",
+  "next_action": "HITL: получить решение PO по REV-001 и REV-003, исправить страницу 589825, затем новый запуск с rerun_of=run-20261225T171035Z-589825",
+  "approvals": [],
+  "ledger": [],
+  "external_operations": {
+    "jira": {
+      "status": "not_started",
+      "created": []
+    },
+    "qase": {
+      "status": "not_started",
+      "created": []
+    }
+  },
+  "task_ac_tc_matrix": [],
+  "artefacts": [
+    "state.json",
+    "requirements.md",
+    "requirements_review.md",
+    "requirements_review.json"
+  ]
+}
