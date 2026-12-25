@@ -1,0 +1,100 @@
+{
+  "run_id": "run-20261225T135838Z-589825",
+  "rerun_of": "run-20261213T220113Z-589825",
+  "created_at": "2026-12-25T13:58:38Z",
+  "updated_at": "2026-12-25T13:58:38Z",
+  "status": "blocked",
+  "stage": "gate0_security",
+  "request": "Полный флоу по странице Confluence 589825 (новый запуск 2026-12-25).",
+  "artifact_policy": {
+    "source_copy_saved": false,
+    "helpers_location": "%TEMP%/opencode/qai-<run_id>/",
+    "helpers_cleanup": "удаляются в конце прогона",
+    "artefacts_folder": "только артефакты Output Contract (AGENTS.md)",
+    "decided_by": "пользователь"
+  },
+  "inputs": {
+    "confluence_page": "589825",
+    "jira_project_key": "KAN",
+    "jira_project_name": "TestAI",
+    "qase_project_code": "TESTAI",
+    "qase_project_title": "testAi",
+    "confirmed_at": "2026-12-25T13:58:38Z",
+    "confirmation_text": "Пользователь подтвердил использование Jira KAN и Qase TESTAI для нового запуска."
+  },
+  "source": {
+    "system": "confluence",
+    "page_id": "589825",
+    "version": null,
+    "snapshot_token": null,
+    "fetch_method": "mcp:confluence_get_page",
+    "fetched_at": "2026-12-25T13:58:38Z",
+    "content_received": false,
+    "raw_content_saved": false
+  },
+  "approvals": [],
+  "artefacts": {},
+  "stages": [
+    {
+      "id": "inputs_check",
+      "status": "succeeded",
+      "owner": "orchestrator",
+      "finished_at": "2026-12-25T13:58:38Z",
+      "detail": "page_id=589825 задан напрямую; Jira project key KAN и Qase project code TESTAI подтверждены пользователем."
+    },
+    {
+      "id": "gate0_security",
+      "status": "failed",
+      "owner": "orchestrator",
+      "finished_at": "2026-12-25T13:58:38Z",
+      "detail": "confluence_get_page вернул status=BLOCKED, findings=[CHECK_FAILED], content=null. Повторная попытка чтения (всего 2) дала идентичный результат. Версия страницы и content не получены.",
+      "security_problem_type": "security_check_failed",
+      "source_text_received": false
+    },
+    {
+      "id": "requirements_normalization",
+      "status": "stopped",
+      "detail": "Не выполнялся: Gate 0 не пройден."
+    },
+    {
+      "id": "requirements_review",
+      "status": "stopped",
+      "detail": "Не выполнялся: Gate 0 не пройден."
+    },
+    {
+      "id": "task_design",
+      "status": "stopped",
+      "detail": "Не выполнялся: Gate 0 не пройден."
+    },
+    {
+      "id": "test_design",
+      "status": "stopped",
+      "detail": "Не выполнялся: Gate 0 не пройден."
+    },
+    {
+      "id": "external_write",
+      "status": "not_started",
+      "detail": "Записи в Jira/Qase не выполнялись и не согласовывались."
+    }
+  ],
+  "ledger": [],
+  "quality_gates": {
+    "gate0_security": "failed",
+    "gate1_requirements_review": "not_reached",
+    "gate2_jira_design": "not_reached",
+    "gate3_test_design": "not_reached",
+    "gate4_external_write": "not_reached",
+    "gate5_final": "not_reached"
+  },
+  "blockers": [
+    {
+      "id": "BLK-GATE0-1",
+      "type": "security_check_failed",
+      "source": "confluence_get_page",
+      "page_id": "589825",
+      "attempts": 2,
+      "resolution_required": "Восстановить работу проверки безопасности чтения Confluence (вернуть PASS/MASKED с id, version и content), затем повторить запуск новым run_id с rerun_of=run-20261225T135838Z-589825."
+    }
+  ],
+  "next_action": "Ожидание решения пользователя: устранить причину CHECK_FAILED в Gate 0 и инициировать новый запуск. До этого ревью, проектирование и любые записи в Jira/Qase запрещены."
+}

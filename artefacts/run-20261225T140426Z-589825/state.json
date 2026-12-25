@@ -1,0 +1,122 @@
+{
+  "run_id": "run-20261225T140426Z-589825",
+  "rerun_of": "run-20261225T135838Z-589825",
+  "created_at": "2026-12-25T14:04:26Z",
+  "updated_at": "2026-12-25T14:14:00Z",
+  "status": "blocked",
+  "stage": "gate1_requirements_review",
+  "request": "Полный флоу по странице Confluence 589825 (новый запуск 2026-12-25, время 14:04Z).",
+  "artifact_policy": {
+    "source_copy_saved": false,
+    "artefacts_folder": "только артефакты Output Contract (AGENTS.md)"
+  },
+  "inputs": {
+    "confluence_page": "589825",
+    "jira_project_key": "KAN",
+    "jira_project_name": "TestAI",
+    "qase_project_code": "TESTAI",
+    "qase_project_title": "testAi",
+    "confirmed_at": "2026-12-25T14:04:00Z",
+    "confirmation_text": "Пользователь подтвердил KAN + TESTAI для запуска по странице 589825."
+  },
+  "source": {
+    "system": "confluence",
+    "page_id": "589825",
+    "version": 2,
+    "snapshot_token": null,
+    "snapshot_token_note": "Инструмент confluence_get_page не возвращает snapshotToken; доступна только version.",
+    "fetch_method": "mcp:confluence_get_page",
+    "fetched_at": "2026-12-25T14:04:26Z",
+    "content_received": true,
+    "content_length": 10688,
+    "raw_content_saved": false
+  },
+  "approvals": [],
+  "artefacts": {},
+  "stages": [
+    {
+      "id": "inputs_check",
+      "status": "succeeded",
+      "owner": "orchestrator",
+      "finished_at": "2026-12-25T14:04:26Z",
+      "detail": "page_id=589825 задан напрямую; Jira project key KAN и Qase project code TESTAI подтверждены пользователем."
+    },
+    {
+      "id": "gate0_security",
+      "status": "succeeded",
+      "owner": "orchestrator",
+      "finished_at": "2026-12-25T14:04:26Z",
+      "detail": "confluence_get_page: status=MASKED, findings=[PASSWORD], id=589825 (совпадает), version=2 (>0), content непустой (10688 символов). Текст передан в requirements.md; исходный текст не сохранён.",
+      "security_findings": ["PASSWORD"]
+    },
+    {
+      "id": "requirements_normalization",
+      "status": "succeeded",
+      "owner": "orchestrator",
+      "finished_at": "2026-12-25T14:06:00Z",
+      "detail": "requirements.md: 26 требований (REQ-001..REQ-016 с детализациями), у каждого source_ref confluence:589825@v2#<REQ-ID>."
+    },
+    {
+      "id": "requirements_review",
+      "status": "succeeded",
+      "owner": "requirement-review",
+      "started_at": "2026-12-25T14:06:00Z",
+      "finished_at": "2026-12-25T14:14:00Z",
+      "detail": "requirements_review.md и requirements_review.json созданы и сверены: 26 REQ со статусами, 28 проблем с типом/критичностью/REQ/вопросом, сводка сходится (ready 5, ambiguous 12, conflict 5, incomplete 4)."
+    },
+    {
+      "id": "gate1_requirements_review",
+      "status": "failed",
+      "owner": "orchestrator",
+      "finished_at": "2026-12-25T14:14:00Z",
+      "detail": "Gate 1 FAIL: нерешённый блокер ISS-19 (critical, противоречие REQ-008 / REQ-010 о доступе к экспорту CSV). Запуск остановлен до решения PO."
+    },
+    {
+      "id": "task_design",
+      "status": "blocked",
+      "detail": "Не запускался: Gate 1 не пройден из-за блокера ISS-19."
+    },
+    {
+      "id": "test_design",
+      "status": "blocked",
+      "detail": "Не запускался: Gate 1 не пройден из-за блокера ISS-19."
+    },
+    {
+      "id": "external_write",
+      "status": "not_started",
+      "detail": "Записи в Jira/Qase не выполнялись и не согласовывались."
+    }
+  ],
+  "ledger": [],
+  "quality_gates": {
+    "gate0_security": "passed",
+    "gate1_requirements_review": "failed",
+    "gate2_jira_design": "not_reached",
+    "gate3_test_design": "not_reached",
+    "gate4_external_write": "not_reached",
+    "gate5_final": "not_reached"
+  },
+  "requirements_readiness": {
+    "ready": ["REQ-001", "REQ-002", "REQ-004.1", "REQ-015", "REQ-016"],
+    "ambiguous": ["REQ-001.1", "REQ-002.1", "REQ-004", "REQ-005", "REQ-005.1", "REQ-006.1", "REQ-007.1", "REQ-008.1", "REQ-009", "REQ-009.1", "REQ-011.1", "REQ-014"],
+    "conflict": ["REQ-003", "REQ-003.1", "REQ-008", "REQ-010", "REQ-013"],
+    "incomplete": ["REQ-006", "REQ-007", "REQ-011", "REQ-012"],
+    "total": 26,
+    "issues_total": 28
+  },
+  "blockers": [
+    {
+      "id": "BLK-G1-1",
+      "issue_id": "ISS-19",
+      "type": "conflict_access_conditions",
+      "severity": "critical",
+      "requirements": ["REQ-008", "REQ-010"],
+      "source_ref": ["confluence:589825@v2#REQ-008", "confluence:589825@v2#REQ-010"],
+      "summary": "Взаимоисключающие условия доступа к экспорту CSV: REQ-008 отключает экспорт без подтверждённого email, REQ-010 разрешает экспорт всем авторизованным без ограничений. В источнике только рекомендация, решения PO нет.",
+      "question": "Какое условие доступа к экспорту CSV действует в MVP: отключение без подтверждённого email (REQ-008) или доступ без ограничений (REQ-010)?",
+      "resolution_required": "Зафиксировать решение PO в источнике (исправить требования, поднять версию страницы) и повторить запуск новым run_id с rerun_of=run-20261225T140426Z-589825."
+    }
+  ],
+  "ledger": [],
+  "next_action": "Ожидание решения PO по ISS-19 и обновления страницы 589825. До этого task-design, test-design, dry-run, любые записи в Jira KAN и Qase TESTAI и summary.md запрещены."
+}

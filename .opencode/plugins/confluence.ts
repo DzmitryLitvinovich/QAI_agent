@@ -1,12 +1,38 @@
+import { existsSync, readdirSync } from "node:fs"
+import { isAbsolute, join } from "node:path"
 import { execFile } from "node:child_process"
 import { fileURLToPath } from "node:url"
 import { Plugin } from "@opencode/plugin"
 
 const checker = fileURLToPath(new URL("../../guardrails/security_check.py", import.meta.url))
-const blocked = JSON.stringify({ status: "BLOCKED", content: null, findings: ["CHECK_FAILED"] })
+function blocked(reason: string): string {
+    return JSON.stringify({ status: "BLOCKED", content: null, findings: [reason] })
+}
+
+function pythonExecutable(): string | undefined {
+    const configured = process.env.QAI_PYTHON
+    if (configured) return isAbsolute(configured) && existsSync(configured) ? configured : undefined
+    // OpenCode в IDE может унаследовать PATH с заглушкой WindowsApps.
+    if (process.platform === "win32" && process.env.LOCALAPPDATA) {
+        const base = join(process.env.LOCALAPPDATA, "Programs", "Python")
+        if (existsSync(base)) {
+            const installed = readdirSync(base)
+                .filter(name => /^Python3[1-9][0-9]$/.test(name))
+                .sort().reverse()
+                .map(name => join(base, name, "python.exe"))
+                .find(path => existsSync(path))
+            if (installed) return installed
+        }
+    }
+    return "python"
+}
 
 async function checkedPage(response: Response, pageId: string): Promise<string> {
-    if (!response.ok || !response.body) return blocked
+    if (!response.ok) return blocked("HTTP_" + response.status)
+    if (!response.body) return blocked("EMPTY_RESPONSE")
+    if (!existsSync(checker)) return blocked("CHECKER_NOT_FOUND")
+    const python = pythonExecutable()
+    if (!python) return blocked("PYTHON_NOT_FOUND")
     const reader = response.body.getReader()
     const chunks: Uint8Array[] = []
     let size = 0
@@ -16,26 +42,30 @@ async function checkedPage(response: Response, pageId: string): Promise<string> 
         size += value.byteLength
         if (size > 4_000_000) {
             await reader.cancel()
-            return blocked
+            return blocked("SIZE")
         }
         chunks.push(value)
     }
     return new Promise((resolve) => {
-        const child = execFile("python", ["-I", checker, pageId],
+        const child = execFile(python, ["-I", checker, pageId],
             { timeout: 15000, windowsHide: true, maxBuffer: 32_000_000, encoding: "utf8" },
             (error, stdout) => {
-                if (error) return resolve(blocked)
+                if (error) {
+                    const reason = error.code === "ENOENT" ? "PYTHON_NOT_FOUND"
+                        : error.killed ? "CHECK_TIMEOUT" : "CHECK_PROCESS_FAILED"
+                    return resolve(blocked(reason))
+                }
                 try {
                     const result = JSON.parse(stdout)
                     if (result.status === "BLOCKED" && result.content === null) return resolve(stdout)
                     if (["PASS", "MASKED"].includes(result.status) && result.id === pageId &&
                         typeof result.content === "string" && result.content.trim() &&
-                        Number.isInteger(result.version)) return resolve(stdout)
+                        Number.isInteger(result.version) && result.version > 0) return resolve(stdout)
                 } catch { /* Не возвращаем исходный ответ при ошибке проверки. */ }
-                resolve(blocked)
+                resolve(blocked("INVALID_CHECK_RESULT"))
             })
-        if (!child.stdin) return resolve(blocked)
-        child.stdin.on("error", () => resolve(blocked))
+        if (!child.stdin) return resolve(blocked("CHECK_STDIN_FAILED"))
+        child.stdin.on("error", () => resolve(blocked("CHECK_STDIN_FAILED")))
         child.stdin.end(Buffer.concat(chunks))
     })
 }
@@ -76,7 +106,7 @@ export default Plugin.define({
                 options: { codemode: true },
                 execute: async (input, context) => {
                     const { pageId } = input as { pageId: string }
-                    if (!/^[0-9]+$/.test(pageId)) return { content: blocked }
+                    if (!/^[0-9]+$/.test(pageId)) return { content: blocked("INVALID_PAGE_ID") }
                     const { baseUrl, auth } = confluenceEnv()
 
                     const response = await fetch(
@@ -90,9 +120,9 @@ export default Plugin.define({
                             },
                             signal: context.signal
                         }
-                    )
-
-                    return { content: await checkedPage(response, pageId).catch(() => blocked) }
+                    ).catch(() => null)
+                    if (!response) return { content: blocked("NETWORK_ERROR") }
+                    return { content: await checkedPage(response, pageId).catch(() => blocked("CHECK_IO_FAILED")) }
                 }
             })
         })
