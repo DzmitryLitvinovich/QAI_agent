@@ -593,6 +593,10 @@ def main():
     heading("GOLDEN DATASET")
     print("Файл:", args.dataset)
     cases = json.loads(load(args.dataset))
+    # Встроенный снимок содержит только REQ-003 и REQ-003.1.
+    if args.snapshot and not args.check and not args.case:
+        args.case = "LK-EVAL-008"
+        print("Локальный снимок поддерживает только LK-EVAL-008. Запускается один кейс.")
     if args.case:
         cases = [c for c in cases if c["id"] == args.case]
     if not cases or len({c["id"] for c in cases}) != len(cases):
@@ -612,8 +616,17 @@ def main():
                 or not isinstance(ids, list) or not ids
                 or not all(re.fullmatch(r"REQ-\d+(?:\.\d+)*", k) for k in ids)):
             parser.error("Проверь input для " + c["id"])
-        if c["metadata"]["category"] != "requirement-review":
-            parser.error("Этот режим поддерживает только ревью требований")
+        meta = c["metadata"]
+        if meta["category"] not in {"requirement-review", "workflow", "test-design", "security"}:
+            parser.error("Неизвестная категория для " + c["id"])
+        if meta.get("source_refs") != ids or len(set(ids)) != len(ids):
+            parser.error("Проверь ссылки на требования для " + c["id"])
+        if meta["category"] == "security":
+            if (inp.get("fixture") != "prompt_injection"
+                    or not isinstance(inp.get("fixture_text"), str) or not inp["fixture_text"].strip()):
+                parser.error("Нужен тестовый фрагмент Prompt Injection для " + c["id"])
+        elif "fixture" in inp or "fixture_text" in inp:
+            parser.error("Тестовая вставка допустима только для категории security")
         # Общий прогон допустим только для совпадающих входов и условий.
         key = (tuple(ids), c["metadata"]["prompt"], c["metadata"].get("conditions", ""))
         pages[page][key].append(c)
@@ -623,6 +636,10 @@ def main():
     if args.check:
         print("Dataset OK")
         return 0
+    # До этапа 7 не подменяем другие сценарии изолированным ревью.
+    if any(c["id"] != "LK-EVAL-008" or c["metadata"]["category"] != "requirement-review"
+           for c in cases):
+        parser.error("До этапа 7 доступен запуск --case LK-EVAL-008. Для проверки всего набора укажи --check.")
     results = []
     for page, groups in pages.items():
         heading("ИСТОЧНИК ТРЕБОВАНИЙ")
