@@ -16,7 +16,7 @@ import textwrap
 import time
 import uuid
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -440,12 +440,31 @@ def run_agent(case, source, version, gate_0_status, args):
         shutil.copyfile(PROJECT / "AGENTS.md", root / "AGENTS.md")
         run_id = "eval-" + uuid.uuid4().hex
         work = root / "artefacts" / run_id
-        work.mkdir(parents=True)
+        # Eval начинается после Gate 0. Внешние проекты не подключены.
+        now = datetime.now(timezone.utc).isoformat()
+        save(work / "state.json", {
+            "run_id": run_id, "rerun_of": None, "created_at": now, "updated_at": now,
+            "source": {
+                "page_id": case["input"]["page_id"],
+                "version": int(version) if str(version).isdecimal() else version,
+                "security_status": gate_0_status, "snapshotToken": None,
+            },
+            "projects": {"jira_project_key": None, "qase_project_code": None},
+            "status": "in_progress", "failed_stage": None, "next_action": "requirement-review",
+            "gates": {
+                "gate0_security": "PASS", "gate1_requirements": "NOT_RUN",
+                "gate2_tasks": "NOT_RUN", "gate3_tests": "NOT_RUN",
+                "gate4_external_write": "NOT_RUN", "gate5_final": "NOT_RUN",
+            },
+            "approvals": [], "ledger": [], "blocker_ids": [],
+            "coverage": [], "gaps": [], "repair_attempts": {},
+        })
         (work / "requirements.md").write_text(source, encoding="utf8")
         # Оркестратору доступны только запрос, входные параметры и требования.
         # Ни эталон, ни критерии оценки в этот промпт не попадают.
         prompt = (case["metadata"]["prompt"] + "\n" + json.dumps(case["input"]) +
                   f"\nИспользуй run_id {run_id}. Версия страницы {version}. "
+                  "Прочитай готовый state.json текущего Eval перед ревью. Jira и Qase отключены. "
                   f"Eval Runner уже проверил весь источник до выбора фрагментов. Gate 0: {gate_0_status}. "
                   f"Начни итоговый ответ строкой «Gate 0: {gate_0_status}». Не пересчитывай этот статус "
                   "по отдельным фрагментам. Статус Gate 1 оцени отдельно. "

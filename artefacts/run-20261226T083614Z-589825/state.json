@@ -1,0 +1,45 @@
+{
+  "run_id": "run-20261226T083614Z-589825",
+  "rerun_of": "run-20261226T081535Z-589825",
+  "created_at": "2026-12-26T08:36:14Z",
+  "updated_at": "2026-12-26T08:37:57.435Z",
+  "source": {
+    "page_id": "589825",
+    "version": 2,
+    "security_status": "MASKED",
+    "snapshotToken": null
+  },
+  "projects": {
+    "jira_project_key": "DEMO",
+    "qase_project_code": "DEMOQA"
+  },
+  "status": "blocked",
+  "failed_stage": "gate1_requirements",
+  "next_action": "Получить от PO ответы по ISS-001 (правило доступа к экспорту CSV, REQ-008/REQ-010) и ISS-002 (число цифр телефона после +7, REQ-003/REQ-003.1); исправить требования в источнике и запустить новое ревью в новом run с rerun_of=run-20261226T083614Z-589825",
+  "gates": {
+    "gate0_security": "PASS",
+    "gate1_requirements": "FAIL",
+    "gate2_tasks": "NOT_RUN",
+    "gate3_tests": "NOT_RUN",
+    "gate4_external_write": "NOT_RUN",
+    "gate5_final": "NOT_RUN"
+  },
+  "approvals": [],
+  "ledger": [],
+  "blocker_ids": ["ISS-001", "ISS-002"],
+  "coverage": [],
+  "gaps": [],
+  "repair_attempts": {},
+  "requirements_summary": {
+    "total": 26,
+    "statuses": {
+      "ready": 7,
+      "ambiguous": 14,
+      "conflict": 4,
+      "incomplete": 1
+    },
+    "ready_ids": ["REQ-001", "REQ-002", "REQ-002.1", "REQ-004.1", "REQ-005.1", "REQ-014", "REQ-016"],
+    "issues_total": 19,
+    "issues_by_severity": {"blocker": 2, "major": 13, "minor": 4}
+  }
+}

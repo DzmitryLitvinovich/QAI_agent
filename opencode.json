@@ -48,6 +48,7 @@
         { "action": "question", "resource": "*", "effect": "allow" },
         { "action": "confluence_get_page", "resource": "*", "effect": "allow" },
         { "action": "qa_payload_hash", "resource": "*", "effect": "allow" },
+        { "action": "qa_utc_now", "resource": "*", "effect": "allow" },
         { "action": "jira_getAccessibleAtlassianResources", "resource": "*", "effect": "allow" },
         { "action": "jira_getJiraIssue", "resource": "*", "effect": "allow" },
         { "action": "jira_searchJiraIssuesUsingJql", "resource": "*", "effect": "allow" },

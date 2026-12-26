@@ -78,6 +78,12 @@ class PermissionsTests(unittest.TestCase):
                            "jira_searchJiraIssuesUsingJql", "qase_qase_get", "qase_qase_list"):
                 self.assertEqual(effect(role, action), "allow" if role == QA else "deny")
 
+    def test_clock_only_for_workflow_orchestrator(self):
+        isolated = evaluation_config(True)
+        for role in (*ROLES, "build"):
+            self.assertEqual(effect(role, "qa_utc_now"), "allow" if role == QA else "deny")
+            self.assertEqual(effect(role, "qa_utc_now", config=isolated), "deny")
+
     def test_creation_requires_approval(self):
         for action in CREATE:
             self.assertEqual(effect(QA, action), "ask")
